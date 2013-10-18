@@ -1,1 +1,1 @@
-Welcome to the POCS wiki!
+Welcome to the POCS (Panoptes Observatory Control System) wiki!
