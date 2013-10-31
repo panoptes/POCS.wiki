@@ -1,4 +1,4 @@
-# Panoptes Standard Coordinates #
+# Panoptes Coordinates Standard #
 
 ## Sky Coordinates ##
 
