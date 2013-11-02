@@ -6,4 +6,4 @@ Below is a graphical map showing which states we have defined and which states e
 
 Not shown in this layout is our plan to have a special path from any operating state to 'getting read' which can be used if the condition which are read are safe, but do not match any valid exit.  This is the 'confusion path'.
 
-We are currently defining the condition for all the state and the changes in condition which indicate which state to move in to.  
+We are currently defining the conditions for all the states and the changes in condition which indicate which state to move to.  In the panoptes.py file in the repository, there are "while_" functions for each state (i.e. while_slewing, while_imaging).  We have started to populate the doc strings of those functions with the conditions which indicate which state the system and in and the rules for how to exit from that state based on changes in the conditions.  Please consult those doc strings for up to date information on these rules.
