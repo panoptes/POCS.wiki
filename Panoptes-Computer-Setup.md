@@ -39,3 +39,7 @@ We use git for version control:
 Our primary programming language is python:
 
 `sudo apt-get install python3`
+
+We use the pip package manager for python modules:
+
+`sudo apt-get install python-pip`
