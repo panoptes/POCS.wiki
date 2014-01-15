@@ -18,3 +18,16 @@ I now want to enable remote access to the machine via ssh.  While ssh client exi
 
 `apt-cache search sshd`
 
+Based on the results listed, I installed opens-client which contains sshd
+
+`sudo apt-get install openssh-server`
+
+I also installed the screen utility which we find useful:
+
+`sudo apt-get install screen`
+
+I personally prefer the tcsh shell and the emacs text editor (I chose the -nox option because I don't need GUI, just terminal support) for my own use so I installed those
+
+`sudo apt-get install tcsh`
+
+`sudo apt-get install emacs23-nox`
