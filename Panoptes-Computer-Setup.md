@@ -4,14 +4,14 @@ Olivier Guyon has the instructions for an install of Ubuntu 12.04 LTS on the mac
 
 Installing necessary software:
 
- sudo apt-get update
+`sudo apt-get update`
 
 This updates the apt-get package lists
 
- sudo apt-get upgrade
+`sudo apt-get upgrade`
 
 This updates the software on the machine
 
-I now want to enable remote access to the machine via ssh.  While ssh client exists, no sshd seems to be available.  I want to install sshd.
+I now want to enable remote access to the machine via ssh.  While ssh client exists, no `sshd` seems to be available.  I want to install `sshd`.
 
  apt-cache search sshd
