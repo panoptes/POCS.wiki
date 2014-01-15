@@ -43,3 +43,6 @@ Our primary programming language is python:
 We use the pip package manager for python modules:
 
 `sudo apt-get install python-pip`
+
+After installing pip this way, I found it was woefully out of date (v1.0 instead of v1.5) and was missing features that we use, so I installed via an alternate route, getting the source from the pip web page:
+
