@@ -31,3 +31,11 @@ I personally prefer the tcsh shell and the emacs text editor (I chose the -nox o
 `sudo apt-get install tcsh`
 
 `sudo apt-get install emacs23-nox`
+
+We use git for version control:
+
+`sudo apt-get install git`
+
+Our primary programming language is python:
+
+`sudo apt-get install python3`
