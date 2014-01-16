@@ -139,3 +139,9 @@ Failed with an error saying I needed to install `python-dev`, so:
 ### matplotlib
 
 `sudo pip install matplotlib`
+
+This failed with an error `gcc: error trying to exec 'cc1plus': execvp: No such file or directory`.  The matplotlib web page suggests using apt-get, but that will install for python2 not python3.  I am going to try installing the matplotlib dependencies, then try with pip again:
+
+
+
+
