@@ -65,40 +65,19 @@ We use the pip package manager for python modules:
 After installing pip this way, I found it was woefully out of date (v1.0 instead of v1.5) and was missing features that we use, so I installed via an alternate route, described on the pip web page:
 http://www.pip-installer.org/en/latest/installing.html
 
-Now, I want to install pip for python3 and the default python is still 2.7 even after I installed version 3.2.  I can access v3.2 using the command `python3`, but I'd rather change the symlink `python` to point to v3.2 instead of v2.7.  To do that:
-
-```
-[ppb00] ~ > cd /usr/bin
-[ppb00] /usr/bin > ls -l python*
-lrwxrwxrwx 1 root root       9 Jan 13 14:01 python -> python2.7
-lrwxrwxrwx 1 root root       9 Jan 13 14:01 python2 -> python2.7
--rwxr-xr-x 1 root root 2989496 Sep 26 10:29 python2.7
-lrwxrwxrwx 1 root root       9 Apr 10  2013 python3 -> python3.2
-lrwxrwxrwx 1 root root      11 Sep 25 08:23 python3.2 -> python3.2mu
--rwxr-xr-x 1 root root 2954048 Sep 25 08:23 python3.2mu
-lrwxrwxrwx 1 root root      11 Apr 10  2013 python3mu -> python3.2mu
-[ppb00] /usr/bin > sudo ln -s ./python3 ./python
-[ppb00] /usr/bin > ls -l python*
-lrwxrwxrwx 1 root root       9 Jan 15 14:06 python -> ./python3
-lrwxrwxrwx 1 root root       9 Jan 13 14:01 python2 -> python2.7
--rwxr-xr-x 1 root root 2989496 Sep 26 10:29 python2.7
-lrwxrwxrwx 1 root root       9 Apr 10  2013 python3 -> python3.2
-lrwxrwxrwx 1 root root      11 Sep 25 08:23 python3.2 -> python3.2mu
--rwxr-xr-x 1 root root 2954048 Sep 25 08:23 python3.2mu
-lrwxrwxrwx 1 root root      11 Apr 10  2013 python3mu -> python3.2mu
-```
+Now, I want to install pip for python3 and the default python is still 2.7 even after I installed version 3.2.  I can access v3.2 using the command `python3`
 
 Now I'll go back to the instructions for installing pip (after cd'ing back in to my home directory).  First, I install setup tools (using wget to do the downloads via the command line):
 
 `wget https://bitbucket.org/pypa/setuptools/raw/bootstrap/ez_setup.py`
 
-`sudo python ez_setup.py`
+`sudo python3 ez_setup.py`
 
 Now, I install pip:
 
 `wget https://raw.github.com/pypa/pip/master/contrib/get-pip.py`
 
-`sudo python get-pip.py`
+`sudo python3 get-pip.py`
 
 I see from the output of this command that pip was installed to `/usr/local/bin` and the old version is still in `/usr/bin`, so I rename that one:
 
