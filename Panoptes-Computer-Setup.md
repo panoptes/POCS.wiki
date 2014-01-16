@@ -2,7 +2,21 @@ These are instructions for setting up a computer for a Panoptes baseline unit.  
 
 Olivier Guyon has the instructions for an install of Ubuntu 12.04 LTS on the machine.
 
-## Installing necessary software
+# Overview
+
+Important Software to Install:
+* openssh-server
+* screen
+* git
+* python3
+* pip
+
+Optional Software:
+* tcsh
+* emacs-nox
+
+
+# Installing necessary software
 
 We will use apt-get as the package manager to install software.  First do:
 
@@ -36,11 +50,13 @@ We use git for version control:
 
 `sudo apt-get install git`
 
-### Python
+# Installing Python
 
 Our primary programming language is python:
 
 `sudo apt-get install python3`
+
+## Installing pip
 
 We use the pip package manager for python modules:
 
@@ -83,3 +99,38 @@ Now, I install pip:
 `wget https://raw.github.com/pypa/pip/master/contrib/get-pip.py`
 
 `sudo python get-pip.py`
+
+I see from the output of this command that pip was installed to `/usr/local/bin` and the old version is still in `/usr/bin`, so I rename that one:
+
+`sudo mv /usr/bin/pip /usr/bin/pip-old`
+
+There are several versions of pip in `/usr/local/bin`:
+
+```
+[ppb00] ~ > cd /usr/local/bin/
+[ppb00] /usr/local/bin > ls -l pip*
+-rwxr-xr-x 1 root root 275 Jan 15 14:10 pip
+-rwxr-xr-x 1 root root 277 Jan 15 14:10 pip3
+-rwxr-xr-x 1 root root 281 Jan 15 14:10 pip3.2
+```
+
+We could install pip for python2.7 by invoking the get-pip.py script with the `python2` command, but I won't bother to avoid confusion.
+
+## Installing Python Modules With pip
+
+Modules to Install:
+* numpy
+* matplotlib
+* astropy
+* pyephem
+* pyserial
+
+### numpy
+
+`sudo pip install numpy`
+
+Failed with an error saying I needed to install `python-dev`, so:
+
+`sudo apt-get install python3-dev`
+
+`sudo pip install numpy`
