@@ -138,3 +138,4 @@ Failed with an error saying I needed to install `python-dev`, so:
 
 ### matplotlib
 
+`sudo pip install matplotlib`
