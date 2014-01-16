@@ -79,10 +79,6 @@ Now, I install pip:
 
 `sudo python3 get-pip.py`
 
-I see from the output of this command that pip was installed to `/usr/local/bin` and the old version is still in `/usr/bin`, so I rename that one:
-
-`sudo mv /usr/bin/pip /usr/bin/pip-old`
-
 There are several versions of pip in `/usr/local/bin`:
 
 ```
@@ -93,7 +89,7 @@ There are several versions of pip in `/usr/local/bin`:
 -rwxr-xr-x 1 root root 281 Jan 15 14:10 pip3.2
 ```
 
-We could install pip for python2.7 by invoking the get-pip.py script with the `python2` command, but I won't bother to avoid confusion.
+We could install pip for python2.7 by invoking the get-pip.py script with the `python2` command, but I won't bother to avoid confusion.  We will explicitly invoke pip3.2 from now on.
 
 ## Installing Python Modules With pip
 
