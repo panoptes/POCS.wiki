@@ -32,7 +32,7 @@ I now want to enable remote access to the machine via ssh.  While ssh client exi
 
 `apt-cache search sshd`
 
-Based on the results listed, I installed opens-client which contains sshd
+Based on the results listed, I installed openssh-server which contains sshd
 
 `sudo apt-get install openssh-server`
 
