@@ -67,7 +67,7 @@ http://www.pip-installer.org/en/latest/installing.html
 
 Now, I want to install pip for python3 and the default python is still 2.7 even after I installed version 3.2.  I can access v3.2 using the command `python3`
 
-Now I'll go back to the instructions for installing pip (after cd'ing back in to my home directory).  First, I install setup tools (using wget to do the downloads via the command line):
+Now I'll go back to the instructions for installing pip.  First, I install setup tools (using wget to do the downloads via the command line):
 
 `wget https://bitbucket.org/pypa/setuptools/raw/bootstrap/ez_setup.py`
 
@@ -107,19 +107,17 @@ Modules to Install:
 
 ### numpy
 
-`sudo pip install numpy`
+`sudo pip3.2 install numpy`
 
 Failed with an error saying I needed to install `python-dev`, so:
 
 `sudo apt-get install python3-dev`
 
-`sudo pip install numpy`
+`sudo pip3.2 install numpy`
 
 ### matplotlib
 
-`sudo pip install matplotlib`
 
-This failed with an error `gcc: error trying to exec 'cc1plus': execvp: No such file or directory`.  The matplotlib web page suggests using apt-get, but that will install for python2 not python3.  I am going to try installing the matplotlib dependencies, then try with pip again:
 
 
 
