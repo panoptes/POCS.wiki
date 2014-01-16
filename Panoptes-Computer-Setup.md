@@ -124,6 +124,7 @@ Modules to Install:
 * astropy
 * pyephem
 * pyserial
+* virtualenv
 
 ### numpy
 
@@ -134,3 +135,6 @@ Failed with an error saying I needed to install `python-dev`, so:
 `sudo apt-get install python3-dev`
 
 `sudo pip install numpy`
+
+### matplotlib
+
