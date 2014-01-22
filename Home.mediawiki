@@ -1,5 +1,6 @@
 Welcome to the POCS (Panoptes Observatory Control System) wiki!
 
+* [[Panoptes Timeline]]
 * [[Panoptes Coordinates Standard]]
 * [[Panoptes State Machine]]
 * [[Panoptes Computer Setup]]
