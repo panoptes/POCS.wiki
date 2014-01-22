@@ -1,10 +1,11 @@
-
 PANOPTES System Build Status
 Build Plan:
+
 1. Build Hardware
 2. Build Software Components
 3. Integrate and Test Hardware and Software
 4. Install at JPL
+
 # Hardware Build
 |Component |Status |Deadline |Person |Lead|
 |---|---|---|---|---|
