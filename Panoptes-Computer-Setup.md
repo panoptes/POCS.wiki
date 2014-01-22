@@ -22,6 +22,8 @@ We will use apt-get as the package manager to install software.  First do:
 
 `sudo apt-get update`
 
+apt-get install aptitude
+
 This updates the apt-get package lists.
 
 `sudo apt-get upgrade`
