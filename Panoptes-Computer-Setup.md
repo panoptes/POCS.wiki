@@ -22,49 +22,53 @@ We will use apt-get as the package manager to install software.  First do:
 
 `sudo apt-get update`
 
-apt-get install aptitude
-
 This updates the apt-get package lists.
+
+Now upgrade the existing packages:
 
 `sudo apt-get upgrade`
 
-This updates the software on the machine.
+Now install the aptitude package manager (I prefer the aptitude interface to apt-get, but this could all be done using apt-get if you prefer):
+
+`apt-get install aptitude`
+
+## Install SSH Server
 
 I now want to enable remote access to the machine via ssh.  While ssh client exists, no `sshd` seems to be available.  I want to install `sshd`.
 
-`apt-cache search sshd`
+`sudo aptitude search ssh`
 
 Based on the results listed, I installed openssh-server which contains sshd
 
-`sudo apt-get install openssh-server`
+`sudo aptitude install openssh-server`
+
+## Install Other Useful Utilities
 
 I also installed the screen utility which we find useful:
 
-`sudo apt-get install screen`
+`sudo aptitude install screen`
 
 I personally prefer the tcsh shell and the emacs text editor (I chose the -nox option because I don't need GUI, just terminal support) for my own use so I installed those
 
-`sudo apt-get install tcsh`
+`sudo aptitude install tcsh`
 
-`sudo apt-get install emacs23-nox`
+`sudo aptitude install emacs23-nox`
 
 We use git for version control:
 
-`sudo apt-get install git`
+`sudo aptitude install git`
 
 # Installing Python
 
 Our primary programming language is python:
 
-`sudo apt-get install python3`
+`sudo aptitude install python3`
 
 ## Installing pip
 
-We use the pip package manager for python modules:
+We use the pip package manager for python modules.
 
-`sudo apt-get install python-pip`
-
-After installing pip this way, I found it was woefully out of date (v1.0 instead of v1.5) and was missing features that we use, so I installed via an alternate route, described on the pip web page:
+In the past, I have found the pip installed via apt-get/aptitude woefully out of date (v1.0 instead of v1.5) and was missing features that we use, so I will install via an alternate route, described on the pip web page:
 http://www.pip-installer.org/en/latest/installing.html
 
 Now, I want to install pip for python3 and the default python is still 2.7 even after I installed version 3.2.  I can access v3.2 using the command `python3`
@@ -114,7 +118,6 @@ Failed with an error saying I needed to install `python-dev`, so:
 `sudo pip3.2 install numpy`
 
 ### matplotlib
-
 
 
 
