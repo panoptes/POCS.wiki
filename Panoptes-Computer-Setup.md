@@ -117,6 +117,16 @@ My first attempt to install `numpy` using pip failed with an error saying I need
 
 ### matplotlib
 
+Matplotlib requires dateutil and pyparsing and the matplotlib backends require tk and cairo:
+
+`sudo pip3.2 install python-dateutil`
+
+`sudo pip3.2 install pyparsing`
+
+`sudo aptitude install libcairo-dev`
+
+`sudo pip3.2 install tk`
+
 `sudo pip3.2 install matplotlib`
 
 ### Astropy, pyephem, pyserial
@@ -126,4 +136,3 @@ My first attempt to install `numpy` using pip failed with an error saying I need
 `sudo pip3.2 install pyephem`
 
 `sudo pip3.2 install pyserial`
-
