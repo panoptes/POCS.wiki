@@ -133,6 +133,6 @@ Matplotlib requires dateutil and pyparsing and the matplotlib backends require t
 
 `sudo pip3.2 install astropy`
 
-`sudo pip3.2 install pyephem`
+`sudo pip3.2 install ephem`
 
 `sudo pip3.2 install pyserial`
