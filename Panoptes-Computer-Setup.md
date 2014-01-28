@@ -109,17 +109,21 @@ Modules to Install:
 
 ### numpy
 
-`sudo pip3.2 install numpy`
+My first attempt to install `numpy` using pip failed with an error saying I needed to install `python-dev`, so:
 
-Failed with an error saying I needed to install `python-dev`, so:
-
-`sudo apt-get install python3-dev`
+`sudo aptitude install python3-dev`
 
 `sudo pip3.2 install numpy`
 
 ### matplotlib
 
+`sudo pip3.2 install matplotlib`
 
+### Astropy, pyephem, pyserial
 
+`sudo pip3.2 install astropy`
 
+`sudo pip3.2 install pyephem`
+
+`sudo pip3.2 install pyserial`
 
