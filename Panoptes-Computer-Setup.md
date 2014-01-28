@@ -129,6 +129,8 @@ Matplotlib requires dateutil and pyparsing and the matplotlib backends require t
 
 `sudo pip3.2 install matplotlib`
 
+Note:  The install of matplotlib is still failing.  I need to investigate why.  It does not appear to be available via aptitude (at least not for python3).
+
 ### Astropy, pyephem, pyserial
 
 `sudo pip3.2 install astropy`
