@@ -117,7 +117,7 @@ My first attempt to install `numpy` using pip failed with an error saying I need
 
 ### matplotlib
 
-Matplotlib requires dateutil and pyparsing and the matplotlib backends require tk and cairo:
+Matplotlib requires dateutil and pyparsing and some of the matplotlib backends require tk and cairo:
 
 `sudo pip3.2 install python-dateutil`
 
@@ -127,11 +127,17 @@ Matplotlib requires dateutil and pyparsing and the matplotlib backends require t
 
 `sudo pip3.2 install tk`
 
+The matplotlib install failed with an error that I googled and found we needed g++:
+
+`sudo aptitude install g++`
+
 `sudo pip3.2 install matplotlib`
 
-Note:  The install of matplotlib is still failing.  I need to investigate why.  It does not appear to be available via aptitude (at least not for python3).
+This install of matplotlib failed, but I noticed that pip wants to install matplotlib v1.1.1 which is out of date.  At the time of this writing, the most recent stable version is 1.3.1 according to http://matplotlib.org/downloads.html.  After a bit of searching, I found a way to force pip to install this more recent version:
 
-### Astropy, pyephem, pyserial
+`sudo pip3.2 install -f https://downloads.sourceforge.net/project/matplotlib/matplotlib/matplotlib-1.3.1/matplotlib-1.3.1.tar.gz matplotlib`
+
+### Install Astropy, pyephem, pyserial
 
 `sudo pip3.2 install astropy`
 
