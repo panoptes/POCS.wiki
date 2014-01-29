@@ -10,13 +10,16 @@ Important Software to Install:
 * git
 * python3
 * pip
+* SExtractor
+* SCAMP
+* SWarp
 
 Optional Software:
 * tcsh
 * emacs-nox
 
 
-# Installing necessary software
+# Using apt-get and aptitude
 
 We will use apt-get as the package manager to install software.  First do:
 
@@ -28,21 +31,27 @@ Now upgrade the existing packages:
 
 `sudo apt-get upgrade`
 
-Now install the aptitude package manager (I prefer the aptitude interface to apt-get, but this could all be done using apt-get if you prefer):
+The aptitude program uses apt-get, but gives us a somewhat improved interface, so we will use that in this guide (though you can use apt-get if you prefer).
 
 `apt-get install aptitude`
 
-## Install SSH Server
+## SSH Server
 
 I now want to enable remote access to the machine via ssh.  While ssh client exists, no `sshd` seems to be available.  I want to install `sshd`.
 
 `sudo aptitude search ssh`
 
-Based on the results listed, I installed openssh-server which contains sshd
+Based on the results listed, I installed openssh-server which contains sshd:
 
 `sudo aptitude install openssh-server`
 
-## Install Other Useful Utilities
+## git
+
+We use git for version control:
+
+`sudo aptitude install git`
+
+## Other Useful Utilities
 
 I also installed the screen utility which we find useful:
 
@@ -53,10 +62,6 @@ I personally prefer the tcsh shell and the emacs text editor (I chose the -nox o
 `sudo aptitude install tcsh`
 
 `sudo aptitude install emacs23-nox`
-
-We use git for version control:
-
-`sudo aptitude install git`
 
 # Installing Python
 
@@ -71,11 +76,11 @@ We use the pip package manager for python modules.
 In the past, I have found the pip installed via apt-get/aptitude woefully out of date (v1.0 instead of v1.5) and was missing features that we use, so I will install via an alternate route, described on the pip web page:
 http://www.pip-installer.org/en/latest/installing.html
 
-Now, I want to install pip for python3 and the default python is still 2.7 even after I installed version 3.2.  I can access v3.2 using the command `python3`
-
-Now I'll go back to the instructions for installing pip.  First, I install setup tools (using wget to do the downloads via the command line):
+First, I install setup tools (using wget to do the downloads via the command line):
 
 `wget https://bitbucket.org/pypa/setuptools/raw/bootstrap/ez_setup.py`
+
+Now, since I want to install pip for python3 and the default python is still 2.7 even after I installed version 3.2.  I can access v3.2 using the command `python3`
 
 `sudo python3 ez_setup.py`
 
@@ -85,7 +90,7 @@ Now, I install pip:
 
 `sudo python3 get-pip.py`
 
-There are several versions of pip in `/usr/local/bin`:
+There are several versions of pip in `/usr/local/bin` e.g.:
 
 ```
 [ppb00] ~ > cd /usr/local/bin/
@@ -95,7 +100,7 @@ There are several versions of pip in `/usr/local/bin`:
 -rwxr-xr-x 1 root root 281 Jan 15 14:10 pip3.2
 ```
 
-We could install pip for python2.7 by invoking the get-pip.py script with the `python2` command, but I won't bother to avoid confusion.  We will explicitly invoke pip3.2 from now on.
+We could install pip for python2.7 by invoking the get-pip.py script with the `python2` command, but I won't bother.  We will explicitly invoke pip3.2 from now on.
 
 ## Installing Python Modules With pip
 
@@ -144,3 +149,72 @@ This install of matplotlib failed, but I noticed that pip wants to install matpl
 `sudo pip3.2 install ephem`
 
 `sudo pip3.2 install pyserial`
+
+# Astromatic software (SExtractor, SCAMP, SWarp)
+
+## SExtractor
+
+It looks like sextractor and swarp are available via aptitude, but it is not clear they are up to date, so we will install manually.  
+
+We need gunzip to unzip the packages we download:
+
+`sudo aptitude install gunzip`
+
+Also, fftw and atlas are requirements:
+
+`sudo aptitude install fftw3 fftw3-dev`
+
+`sudo aptitude install libatlas-base-dev libatlas-dev`
+
+Download the latest version of sextractor (which is 2.8.6 at the time of this writing):
+
+`wget http://www.astromatic.net/download/sextractor/sextractor-2.8.6.tar.gz'
+
+`gunzip sextractor-2.8.6.tar.gz`
+
+`tar -xvf sextractor-2.8.6.tar`
+
+`cd sextractor-2.8.6`
+
+Note:  Initially `./configure` failed and the solution was to specify paths:
+
+`./configure --with-atlas=/usr/lib/atlas-base --with-atlas-incdir=/usr/include/atlas --with-fftw=/usr/lib --with-fftw-incdir=/usr/include`
+
+`make`
+
+`sudo make install`
+
+## SCAMP
+
+In addition to fftw and atlas, SCAMP requires CDSclient and PLPlot:
+
+`wget http://cdsarc.u-strasbg.fr/ftp/pub/sw/cdsclient.tar.gz`
+
+`gunzip cdsclient.tar.gz`
+
+`tar -xvf cdsclient.tar`
+
+'cd cdsclient-3.72/`
+
+`./configure`
+
+`make`
+
+`sudo make install`
+
+Install PLPlot with aptitude:
+
+`sudo aptitude install libplplot-dev`
+
+Get the latest version of SCAMP from the astromatic web site:
+
+`wget http://www.astromatic.net/download/scamp/scamp-1.7.0.tar.gz`
+
+`gunzip scamp-1.7.0.tar.gz`
+
+`tar -xvf scamp-1.7.0.tar`
+
+`cd scamp-1.7.0`
+
+`./configure --enable-threads --with-atlas=/usr/lib/atlas-base --with-atlas-incdir=/usr/include/atlas --with-fftw=/usr/lib --with-fftw-incdir=/usr/include --with-plplot=/usr/lib --with-plplot-incdir=/usr/include --with-cdsclient_exec=/usr/local/bin/`
+
