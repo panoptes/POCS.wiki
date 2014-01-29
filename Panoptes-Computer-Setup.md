@@ -216,5 +216,26 @@ Get the latest version of SCAMP from the astromatic web site:
 
 `cd scamp-1.7.0`
 
-`./configure --enable-threads --with-atlas=/usr/lib/atlas-base --with-atlas-incdir=/usr/include/atlas --with-fftw=/usr/lib --with-fftw-incdir=/usr/include --with-plplot=/usr/lib --with-plplot-incdir=/usr/include --with-cdsclient_exec=/usr/local/bin/`
+`./configure --enable-threads --with-atlas=/usr/lib/atlas-base --with-atlas-incdir=/usr/include/atlas --with-fftw=/usr/lib --with-fftw-incdir=/usr/include --with-plplot=/usr/lib --with-plplot-incdir=/usr/include`
+
+`make`
+
+`sudo make install`
+
+## SWarp
+
+`wget http://www.astromatic.net/download/swarp/swarp-2.19.1.tar.gz`
+
+`gunzip swarp-2.19.1.tar.gz`
+
+`tar -xvf swarp-2.19.1.tar`
+
+`cd swarp-2.19.1`
+
+`./configure --enable-threads`
+
+`make`
+
+`sudo make install`
+
 
