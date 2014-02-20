@@ -168,7 +168,7 @@ Also, fftw and atlas are requirements:
 
 Download the latest version of sextractor (which is 2.8.6 at the time of this writing):
 
-`wget http://www.astromatic.net/download/sextractor/sextractor-2.8.6.tar.gz'
+`wget http://www.astromatic.net/download/sextractor/sextractor-2.8.6.tar.gz`
 
 `gunzip sextractor-2.8.6.tar.gz`
 
