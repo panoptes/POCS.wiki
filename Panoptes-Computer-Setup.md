@@ -299,3 +299,7 @@ Grab the latest version of the arduino IDE from the arduino web page:
 `tar -xvf arduino-1.5.5-linux64.tar`
 
 The arduino executable can now be accessed at `~/bin/arduino-1.5.5/arduino`.
+
+# libgphoto2
+
+`sudo aptitude install libgphoto2-2 libgphoto2-2-dev`
