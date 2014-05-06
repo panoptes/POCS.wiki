@@ -33,7 +33,7 @@ Now upgrade the existing packages:
 
 The aptitude program uses apt-get, but gives us a somewhat improved interface, so we will use that in this guide (though you can use apt-get if you prefer).
 
-`apt-get install aptitude`
+`sudo apt-get install aptitude`
 
 ## SSH Server
 
