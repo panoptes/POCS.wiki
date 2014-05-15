@@ -100,7 +100,7 @@ There are several versions of pip in `/usr/local/bin` e.g.:
 -rwxr-xr-x 1 root root 281 Jan 15 14:10 pip3.2
 ```
 
-We could install pip for python2.7 by invoking the get-pip.py script with the `python2` command, but I won't bother.  We will explicitly invoke pip3.2 from now on.
+We could install pip for python2.7 by invoking the get-pip.py script with the `python2` command, but I won't bother.  We will explicitly invoke pip3 from now on (this is the same as invoking pip3.2, or pip3.x if you have a different version of python3 on your system).
 
 ## Installing Python Modules With pip
 
@@ -118,37 +118,37 @@ My first attempt to install `numpy` using pip failed with an error saying I need
 
 `sudo aptitude install python3-dev`
 
-`sudo pip3.2 install numpy`
+`sudo pip3 install numpy`
 
 ### matplotlib
 
 Matplotlib requires dateutil and pyparsing and some of the matplotlib backends require tk and cairo:
 
-`sudo pip3.2 install python-dateutil`
+`sudo pip3 install python-dateutil`
 
-`sudo pip3.2 install pyparsing`
+`sudo pip3 install pyparsing`
 
 `sudo aptitude install libcairo-dev`
 
-`sudo pip3.2 install tk`
+`sudo pip3 install tk`
 
 The matplotlib install failed with an error that I googled and found we needed g++:
 
 `sudo aptitude install g++`
 
-`sudo pip3.2 install matplotlib`
+`sudo pip3 install matplotlib`
 
 This install of matplotlib failed, but I noticed that pip wants to install matplotlib v1.1.1 which is out of date.  At the time of this writing, the most recent stable version is 1.3.1 according to http://matplotlib.org/downloads.html.  After a bit of searching, I found a way to force pip to install this more recent version:
 
-`sudo pip3.2 install -f https://downloads.sourceforge.net/project/matplotlib/matplotlib/matplotlib-1.3.1/matplotlib-1.3.1.tar.gz matplotlib`
+`sudo pip3 install -f https://downloads.sourceforge.net/project/matplotlib/matplotlib/matplotlib-1.3.1/matplotlib-1.3.1.tar.gz matplotlib`
 
 ### Install Astropy, pyephem, pyserial
 
-`sudo pip3.2 install astropy`
+`sudo pip3 install astropy`
 
-`sudo pip3.2 install ephem`
+`sudo pip3 install ephem`
 
-`sudo pip3.2 install pyserial`
+`sudo pip3 install pyserial`
 
 # Astromatic software (SExtractor, SCAMP, SWarp)
 
