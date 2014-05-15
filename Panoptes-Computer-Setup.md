@@ -130,7 +130,13 @@ Matplotlib requires dateutil and pyparsing and some of the matplotlib backends r
 
 `sudo aptitude install libcairo-dev`
 
+Installing tk seems to depend on the version of ubuntu used.  Under ubuntu 12.04 LTS we installed it via pip:
+
 `sudo pip3 install tk`
+
+Under lubuntu 14.04 LTS, we used aptitude:
+
+`sudo aptitude install tk tk-dev`
 
 The matplotlib install failed with an error that I googled and found we needed g++:
 
@@ -138,9 +144,11 @@ The matplotlib install failed with an error that I googled and found we needed g
 
 `sudo pip3 install matplotlib`
 
-This install of matplotlib failed, but I noticed that pip wants to install matplotlib v1.1.1 which is out of date.  At the time of this writing, the most recent stable version is 1.3.1 according to http://matplotlib.org/downloads.html.  After a bit of searching, I found a way to force pip to install this more recent version:
+For the install on ubuntu 12.04 LTS, the install of matplotlib failed, but I noticed that pip wants to install matplotlib v1.1.1 which is out of date.  At the time of this writing, the most recent stable version is 1.3.1 according to http://matplotlib.org/downloads.html.  After a bit of searching, I found a way to force pip to install this more recent version:
 
 `sudo pip3 install -f https://downloads.sourceforge.net/project/matplotlib/matplotlib/matplotlib-1.3.1/matplotlib-1.3.1.tar.gz matplotlib`
+
+This was unnecessary on lubuntu 14.04 LTS.
 
 ### Install Astropy, pyephem, pyserial
 
