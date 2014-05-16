@@ -202,7 +202,7 @@ In addition to fftw and atlas, SCAMP requires CDSclient and PLPlot:
 
 `tar -xvf cdsclient.tar`
 
-'cd cdsclient-3.72/`
+`cd cdsclient-3.72/`
 
 `./configure`
 
