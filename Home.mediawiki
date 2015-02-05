@@ -5,3 +5,4 @@ Welcome to the POCS (Panoptes Observatory Control System) wiki!
 * [[Panoptes State Machine]]
 * [[Panoptes Computer Setup]]
 * [[Testing]]
+* [[POCS Scheduling]]
