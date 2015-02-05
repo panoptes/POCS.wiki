@@ -8,23 +8,25 @@ First I will describe a simple scheduler very similar to what is in use at the M
 
 ### Simple Scheduler
 
-The simplest version of a scheduler is what we are currently using on the prototype .  The simple scheduler will read a text file which is a list of targets with their properties (this is slightly different than the MLO prototype which used one file for each target).  The targets in the file are in priority order, so the scheduler will examine the targets one at a time (in order) and as soon as it finds one which is observable, it will return that as the chosen target.
+The simplest version of a scheduler is what we used on the prototype .  The simple scheduler will read a text file which is a list of targets with their properties (this is slightly different than the MLO prototype which used one file for each target).  The targets in the file are in priority order, so the scheduler will examine the targets one at a time (in order) and as soon as it finds one which is observable, it will return that as the chosen target.
 
 ### Weighted Dispatch Scheduler
 
 A more general scheduler might read in a list of targets and perform a calculation to determine which is the most desirable target to observe at that time.  To do so, it would construct a merit value for each target which is a sum of many different merit terms.  The total merit value of an object would be the sum of all the merit terms, each multiplied by a weighting factor for that term, then the sum is multiplied by the target's overall priority.  This basic idea follows the general outline of the scheduler described in [Denny (2004)](http://adsabs.harvard.edu/abs/2004SASS...23...35D).
 
-Each weighting term in the scheduler would also have veto power.  For example, we might want to prefer targets high in the sky where conditions are generally better.  To do so, we might form a merit function that was proportional to the elevation of the target.  If the target's elevation was below the horizon, the merit term would veto the target by returning False instead of a numerical merit value.
+Each weighting term in the scheduler would also have veto power.  For example, we might want to prefer targets high in the sky where conditions are generally better.  To do so, we might form a merit function that was proportional to the elevation of the target.  If the target's elevation was below the horizon, the merit term would then veto the target.
+
+Thus a merit function should return a tuple of values.  The first element is the numerical value of the merit.  The second is a boolean value of whether or not the target should be observed.
 
 I suggest that we implement weighting terms in the scheduler as methods or functions.  The scheduler's `get_target` method would have a dictionary of terms to use and their relative weights (which we should probably populate based on a YAML config file).  The `get_target` method would then loop through the dictionary keys and call each method, multiply the numerical return by the weight in the weight dictionary, sum the results, and multiply by the target's overall priority.
 
-I think we could implement the Simple Scheduler as a version of this weighted scheduler.  In this case, the only term would be a simple determination of whether the target was observable or not (possibly taking in to account whether the target will set before the visit is completed).  This merit term would return either 1, or False.  If this was the only term, then it has the effect of vetoing any unavailable targets and simply choosing the highest priority target that is available.  This would decouple target priority from position in the text file, so we would have to assign each target a numerical priority, but it matches the behavior of the Simple Scheduler described above.
+I think we could implement the Simple Scheduler as a version of this weighted scheduler.  In this case, the only term would be a simple determination of whether the target was observable or not (possibly taking in to account whether the target will set before the visit is completed).  This merit term would just return 1 as the merit and populate the veto boolean value as appropriate.  If this was the only term, then it has the effect of vetoing any unavailable targets and simply choosing the highest priority target that is available.  This would decouple target priority from position in the text file, so we would have to assign each target a numerical priority, but it matches the behavior of the Simple Scheduler described above.
 
 ### Merit Terms
 
 Here is a brief list of a few example merit terms we might implement:
 
-* **observable**: Return 1 if the target is observable (i.e. above the horizon) or veto (return False) if not.
+* **observable**: Return 1 if the target is observable (i.e. above the horizon) or veto the target if not.
     * Some complexity could be folded in to this such as estimating how long the visit will take and checking that the target will not set or will not cross the meridian during the visit.
 * **elevation**:  Return a weight based on how close the target is to its maximum possible altitude or veto if the target is not observable
     * This is a more complex form of the "observable" term above, but it has the effect of preferring targets near their presumed optimum observing conditions.  It would prefer to observe a target high in the sky over one just rising.
