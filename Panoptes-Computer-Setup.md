@@ -52,6 +52,9 @@ Install the following additional software:
 
     sudo aptitude install git htop gphoto2 libgphoto2-6 libgphoto2-dev
 
+
+---
+
 #### Astronomy Software
 
 ##### SExtractor
