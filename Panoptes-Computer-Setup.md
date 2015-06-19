@@ -50,8 +50,12 @@ There are a few modules that don't come with Anaconda that we want to install us
 #### Additional Software
 Install the following additional software:
 
-    sudo aptitude install git htop gphoto2 libgphoto2-6 libgphoto2-dev
+    sudo aptitude install git htop
 
+##### gphoto2
+gphoto2 is lagging way behind in the repos for Ubuntu. Fortunately, there is an easy-to-use updated located [here](https://github.com/gonzalo/gphoto2-updater) but you can just run the following command:
+
+    wget https://raw.githubusercontent.com/gonzalo/gphoto2-updater/master/gphoto2-updater.sh && chmod +x gphoto2-updater.sh && sudo ./gphoto2-updater.sh
 
 ---
 
