@@ -1,166 +1,60 @@
-These are instructions for setting up a computer for a Panoptes baseline unit.  These are being done on an ITX form factor computer with an Intel Atom processor.
-
-Olivier Guyon has the instructions for an install of Ubuntu 12.04 LTS on the machine.
-
 # Overview
+These are instructions for setting up the computer software for a PANOPTES baseline unit. Current implementation is on an Intel NUC although POCS should be hardware agnostic.
 
-Important Software to Install:
-* openssh-server
-* screen
-* git
-* python3
-* pip
-* SExtractor
-* SCAMP
-* SWarp
+## Base OS Install
 
-Optional Software:
-* tcsh
-* emacs-nox
+We use [Ubuntu Server 15.04](http://www.ubuntu.com/server) for the OS. Perform a default installation.
 
+## Initial Steps
 
-# Using apt-get and aptitude
+#### System Update
+The first thing to do after a base install is perform a system update, make sure `openssh-server` is installed for remote access, and then reboot the system to make sure it is all working.
 
-We will use apt-get as the package manager to install software.  First do:
+    # Update packages
+    sudo aptitude update
 
-`sudo apt-get update`
+    # Install OpenSSH
+    sudo aptitude install openssh-server
+    
+    # Install some essentials for building modules
+    sudo aptitude install build-essential
 
-This updates the apt-get package lists.
+    # Upgrade system
+    sudo aptitude full-upgrade
 
-Now upgrade the existing packages:
+    # Reboot for fun
+    sudo reboot
 
-`sudo apt-get upgrade`
+#### Python
+We use the Anaconda Scientific Python distribution to handle all the Python installs and keep us up-to-date. This installs for an individual user and will not interfere with the OS Python. Make sure you install as the `panoptes` user. Python 3.4 installer link given below but may need to check [Anaconda website](http://continuum.io/downloads#py34).
 
-The aptitude program uses apt-get, but gives us a somewhat improved interface, so we will use that in this guide (though you can use apt-get if you prefer).
+    # This is ~300 MB so may take a while to download
+    wget https://3230d63b5fc54e62148e-c95ac804525aac4b6dba79b00b39d1d3.ssl.cf1.rackcdn.com/Anaconda3-2.2.0-Linux-x86_64.sh
 
-`sudo apt-get install aptitude`
+    # After download, install with following command, choosing default options except the very
+    # last option, and say 'yes' to whether you want to append to your .bashrc
+    bash Anaconda3-2.2.0-Linux-x86_64.sh
 
-## SSH Server
+#### Update Anaconda
+Make sure you are using the Python distribution from Anaconda by typing `python -V` and making sure it says something like `Python 3.4.3 :: Anaconda 2.2.0 (64-bit)`. If you added the line to your .bashrc script you may need to login or `source ~/.bashrc`
 
-I now want to enable remote access to the machine via ssh.  While ssh client exists, no `sshd` seems to be available.  I want to install `sshd`.
+    # Update the anaconda distribution
+    conda update conda
 
-`sudo aptitude search ssh`
+#### Additional Python Modules
+There are a few modules that don't come with Anaconda that we want to install using `pip`. 
 
-Based on the results listed, I installed openssh-server which contains sshd:
+    pip install pyephem # Star positions
+    pip install pyephem # Serial communication
 
-`sudo aptitude install openssh-server`
+#### Additional Software
+Install the following additional software:
 
-## git
+    sudo aptitude install git htop gphoto2 libgphoto2-6 libgphoto2-dev
 
-We use git for version control:
+#### Astronomy Software
 
-`sudo aptitude install git`
-
-## Other Useful Utilities
-
-I also installed the screen utility which we find useful:
-
-`sudo aptitude install screen`
-
-I personally prefer the tcsh shell and the emacs text editor (I chose the -nox option because I don't need GUI, just terminal support) for my own use so I installed those
-
-`sudo aptitude install tcsh`
-
-`sudo aptitude install emacs23-nox`
-
-# Installing Python
-
-Our primary programming language is python:
-
-`sudo aptitude install python3`
-
-## Installing pip
-
-We use the pip package manager for python modules.
-
-In the past, I have found the pip installed via apt-get/aptitude woefully out of date (v1.0 instead of v1.5) and was missing features that we use, so I will install via an alternate route, described on the pip web page:
-http://www.pip-installer.org/en/latest/installing.html
-
-First, I install setup tools (using wget to do the downloads via the command line):
-
-`wget https://bitbucket.org/pypa/setuptools/raw/bootstrap/ez_setup.py`
-
-Now, since I want to install pip for python3 and the default python is still 2.7 even after I installed version 3.2.  I can access v3.2 using the command `python3`
-
-`sudo python3 ez_setup.py`
-
-Now, I install pip:
-
-`wget https://raw.github.com/pypa/pip/master/contrib/get-pip.py`
-
-`sudo python3 get-pip.py`
-
-There are several versions of pip in `/usr/local/bin` e.g.:
-
-```
-[ppb00] ~ > cd /usr/local/bin/
-[ppb00] /usr/local/bin > ls -l pip*
--rwxr-xr-x 1 root root 275 Jan 15 14:10 pip
--rwxr-xr-x 1 root root 277 Jan 15 14:10 pip3
--rwxr-xr-x 1 root root 281 Jan 15 14:10 pip3.2
-```
-
-We could install pip for python2.7 by invoking the get-pip.py script with the `python2` command, but I won't bother.  We will explicitly invoke pip3 from now on (this is the same as invoking pip3.2, or pip3.x if you have a different version of python3 on your system).
-
-## Installing Python Modules With pip
-
-Modules to Install:
-* numpy
-* matplotlib
-* astropy
-* pyephem
-* pyserial
-* virtualenv
-
-### numpy
-
-My first attempt to install `numpy` using pip failed with an error saying I needed to install `python-dev`, so:
-
-`sudo aptitude install python3-dev`
-
-`sudo pip3 install numpy`
-
-### matplotlib
-
-Matplotlib requires dateutil and pyparsing and some of the matplotlib backends require tk and cairo:
-
-`sudo pip3 install python-dateutil`
-
-`sudo pip3 install pyparsing`
-
-`sudo aptitude install libcairo-dev`
-
-Installing tk seems to depend on the version of ubuntu used.  Under ubuntu 12.04 LTS we installed it via pip:
-
-`sudo pip3 install tk`
-
-Under lubuntu 14.04 LTS, we used aptitude:
-
-`sudo aptitude install tk tk-dev`
-
-The matplotlib install failed with an error that I googled and found we needed g++:
-
-`sudo aptitude install g++`
-
-`sudo pip3 install matplotlib`
-
-For the install on ubuntu 12.04 LTS, the install of matplotlib failed, but I noticed that pip wants to install matplotlib v1.1.1 which is out of date.  At the time of this writing, the most recent stable version is 1.3.1 according to http://matplotlib.org/downloads.html.  After a bit of searching, I found a way to force pip to install this more recent version:
-
-`sudo pip3 install -f https://downloads.sourceforge.net/project/matplotlib/matplotlib/matplotlib-1.3.1/matplotlib-1.3.1.tar.gz matplotlib`
-
-This was unnecessary on lubuntu 14.04 LTS.
-
-### Install Astropy, pyephem, pyserial
-
-`sudo pip3 install astropy`
-
-`sudo pip3 install ephem`
-
-`sudo pip3 install pyserial`
-
-# Astromatic software (SExtractor, SCAMP, SWarp)
-
-## SExtractor
+##### SExtractor
 
 It looks like sextractor and swarp are available via aptitude, but it is not clear they are up to date, so we will install manually.  
 
@@ -192,7 +86,7 @@ Note:  Initially `./configure` failed and the solution was to specify paths:
 
 `sudo make install`
 
-## SCAMP
+##### SCAMP
 
 In addition to fftw and atlas, SCAMP requires CDSclient and PLPlot:
 
@@ -230,7 +124,7 @@ Get the latest version of SCAMP from the astromatic web site:
 
 `sudo make install`
 
-## SWarp
+##### SWarp
 
 `wget http://www.astromatic.net/download/swarp/swarp-2.19.1.tar.gz`
 
@@ -246,7 +140,7 @@ Get the latest version of SCAMP from the astromatic web site:
 
 `sudo make install`
 
-# Astrometry.net
+#### Astrometry.net
 
 The astrometry.net software has several optional dependencies which allow it to make plots.  Please consult the install instructions with astrometry.net for more detailed instructions.  Some of the dependencies were already installed, so I skipped them.  This is what worked on our system:
 
@@ -278,7 +172,7 @@ Now we can install astrometry.net software:
 
 Note that the `solve-field` executable is now in `/usr/local/astrometry/bin/solve-field` and is not necessarily in your path.  Add `/usr/local/astrometry/bin` to your path if you want it to be in your path.
 
-## Astrometry.net indicies
+##### Astrometry.net indicies
 
 There are several options for index files for the astrometry.net solver.  Based on a note on the web page indicating that they are better for wide field images, we choose the index files from:  http://broiler.astrometry.net/~dstn/4100/
 
@@ -290,7 +184,7 @@ To get them:
 
 This will get all fits files from the directory.
 
-# Ardunio IDE
+#### Ardunio IDE
 
 In principle, this is not strictly required on the computer to operate Panoptes, but since you have to program the arduino boards from some computer, we'll include the software install here.
 
@@ -307,9 +201,3 @@ Grab the latest version of the arduino IDE from the arduino web page:
 `tar -xvf arduino-1.5.5-linux64.tar`
 
 The arduino executable can now be accessed at `~/bin/arduino-1.5.5/arduino`.
-
-# libgphoto2
-
-`sudo aptitude install libgphoto2-2 libgphoto2-2-dev`
-
-`sudo aptitude install gphoto2`
