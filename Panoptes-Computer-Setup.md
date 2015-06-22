@@ -12,10 +12,11 @@ When it asks to set up a user, you are free to provide any info you want for the
 ## Initial Steps
 
 #### System Update
-The first thing to do after a base install is perform a system update, make sure `openssh-server` is installed for remote access, and then reboot the system to make sure it is all working.
+The first thing to do after a base install is perform a system update, make sure `aptitude` and `openssh-server` is installed for remote access, and then reboot the system to make sure it is all working. We use aptitude for package management as it is a little easier than `apt-get`.
 
     # Update packages
-    sudo aptitude update
+    sudo apt-get update
+    sudo apt-get install aptitude
 
     # Install OpenSSH
     sudo aptitude install openssh-server
