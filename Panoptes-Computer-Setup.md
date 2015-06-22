@@ -3,7 +3,7 @@ These are instructions for setting up the computer software for a PANOPTES basel
 
 ## Base OS Install
 
-We use [Ubuntu Server 15.04](http://www.ubuntu.com/server) for the OS. Perform a default installation.
+We use [Ubuntu Desktop 15.04](http://www.ubuntu.com/desktop) for the OS. Perform a default installation.
 
 ## Initial Steps
 
