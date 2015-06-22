@@ -5,6 +5,10 @@ These are instructions for setting up the computer software for a PANOPTES basel
 
 We use [Ubuntu Desktop 15.04](http://www.ubuntu.com/desktop) for the OS. Perform a default installation.
 
+When it asks to set up a user, you are free to provide any info you want for the computer name, but please make the following username:
+
+**Username:** panoptes
+
 ## Initial Steps
 
 #### System Update
