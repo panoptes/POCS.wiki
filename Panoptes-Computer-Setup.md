@@ -52,7 +52,7 @@ Make sure you are using the Python distribution from Anaconda by typing `python 
 There are a few modules that don't come with Anaconda that we want to install using `pip`. 
 
     pip install pyephem # Star positions
-    pip install pyephem # Serial communication
+    pip install pyserial # Serial communication
 
 #### Additional Software
 Install the following additional software:
@@ -60,13 +60,13 @@ Install the following additional software:
     sudo aptitude install git htop
 
 ##### gphoto2
-gphoto2 is lagging way behind in the repos for Ubuntu. Fortunately, there is an easy-to-use updated located [here](https://github.com/gonzalo/gphoto2-updater) but you can just run the following command:
+gphoto2 is lagging way behind in the repos for Ubuntu. Fortunately, there is an easy-to-use update script located [here](https://github.com/gonzalo/gphoto2-updater) but you can just run the following command:
 
     wget https://raw.githubusercontent.com/gonzalo/gphoto2-updater/master/gphoto2-updater.sh && chmod +x gphoto2-updater.sh && sudo ./gphoto2-updater.sh
 
 ---
 
-Under Construction Below
+### Under Construction Below
 
 ---
 
