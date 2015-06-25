@@ -138,20 +138,3 @@ To get them:
 
 This will get all fits files from the directory.
 
-#### Ardunio IDE
-
-In principle, this is not strictly required on the computer to operate Panoptes, but since you have to program the arduino boards from some computer, we'll include the software install here.
-
-We will install the ardunio software in the bin director for the current user.  Note you make have to `mkdir ~/bin` if it does not exist.
-
-`cd ~/bin`
-
-Grab the latest version of the arduino IDE from the arduino web page:
-
-`wget http://downloads.arduino.cc/arduino-1.5.5-linux64.tgz`
-
-`gunzip arduino-1.5.5-linux64.tgz`
-
-`tar -xvf arduino-1.5.5-linux64.tar`
-
-The arduino executable can now be accessed at `~/bin/arduino-1.5.5/arduino`.
