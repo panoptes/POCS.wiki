@@ -126,8 +126,6 @@ Get the latest version of SCAMP from the astromatic web site:
 
     sudo aptitude install astrometry.net
 
-Note that the `solve-field` executable is now in `/usr/local/astrometry/bin/solve-field` and is not necessarily in your path.  Add `/usr/local/astrometry/bin` to your path if you want it to be in your path.
-
 ##### Astrometry.net indicies
 
 There are several options for index files for the astrometry.net solver.  Based on a note on the web page indicating that they are better for wide field images, we choose the index files from:  http://broiler.astrometry.net/~dstn/4100/
