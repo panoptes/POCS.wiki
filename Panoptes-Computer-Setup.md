@@ -74,35 +74,7 @@ gphoto2 is lagging way behind in the repos for Ubuntu. Fortunately, there is an 
 
 ##### SExtractor
 
-It looks like sextractor and swarp are available via aptitude, but it is not clear they are up to date, so we will install manually.  
-
-We need gunzip to unzip the packages we download:
-
-`sudo aptitude install gunzip`
-
-Also, fftw and atlas are requirements:
-
-`sudo aptitude install fftw3 fftw3-dev`
-
-`sudo aptitude install libatlas-base-dev libatlas-dev`
-
-Download the latest version of sextractor (which is 2.8.6 at the time of this writing):
-
-`wget http://www.astromatic.net/download/sextractor/sextractor-2.8.6.tar.gz`
-
-`gunzip sextractor-2.8.6.tar.gz`
-
-`tar -xvf sextractor-2.8.6.tar`
-
-`cd sextractor-2.8.6`
-
-Note:  Initially `./configure` failed and the solution was to specify paths:
-
-`./configure --with-atlas=/usr/lib/atlas-base --with-atlas-incdir=/usr/include/atlas --with-fftw=/usr/lib --with-fftw-incdir=/usr/include`
-
-`make`
-
-`sudo make install`
+`sudo aptitude install sextractor`
 
 ##### SCAMP
 
