@@ -100,15 +100,15 @@ Install PLPlot with aptitude:
 
 Get the latest version of SCAMP from the astromatic web site:
 
-`wget http://www.astromatic.net/download/scamp/scamp-1.7.0.tar.gz`
+`wget http://www.astromatic.net/download/scamp/scamp-2.0.4.tar.gz`
 
-`gunzip scamp-1.7.0.tar.gz`
+`gunzip scamp-2.0.4.tar.gz`
 
-`tar -xvf scamp-1.7.0.tar`
+`tar -xvf scamp-2.0.4.tar`
 
-`cd scamp-1.7.0`
+`cd scamp-2.0.4`
 
-`./configure --enable-threads --with-atlas=/usr/lib/atlas-base --with-atlas-incdir=/usr/include/atlas --with-fftw=/usr/lib --with-fftw-incdir=/usr/include --with-plplot=/usr/lib --with-plplot-incdir=/usr/include`
+`./configure --with-atlas-libdir=/usr/lib/atlas-base --with-atlas-incdir=/usr/include/atlas --with-fftw-libdir=/usr/lib --with-fftw-incdir=/usr/include --with-plplot-libdir=/usr/lib --with-plplot-incdir=/usr/include/plplot`
 
 `make`
 
