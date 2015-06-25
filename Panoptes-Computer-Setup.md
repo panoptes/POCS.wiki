@@ -132,9 +132,9 @@ There are several options for index files for the astrometry.net solver.  Based 
 
 To get them:
 
-`cd /usr/local/astrometry/data/`
+    cd /usr/share/data
 
-`sudo wget -A fits -m -l 1 -nd http://broiler.astrometry.net/~dstn/4100/`
+    sudo wget -A fits -m -l 1 -nd http://broiler.astrometry.net/~dstn/4100/
 
 This will get all fits files from the directory.
 
