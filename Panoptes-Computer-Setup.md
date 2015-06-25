@@ -124,33 +124,7 @@ Get the latest version of SCAMP from the astromatic web site:
 
 #### Astrometry.net
 
-The astrometry.net software has several optional dependencies which allow it to make plots.  Please consult the install instructions with astrometry.net for more detailed instructions.  Some of the dependencies were already installed, so I skipped them.  This is what worked on our system:
-
-`sudo aptitude install netpbm libnetpbm10 libnetpbm10-dev`
-
-`sudo aptitude install libjpeg-dev`
-
-`sudo aptitude install python-numpy python-pyfits `
-
-Note: this installs numpy and pyfits for the system python (python2.7, not the python3 we are using).
-
-`sudo aptitude install cfitsio-dev`
-
-Now we can install astrometry.net software:
-
-`wget http://www.astrometry.net/downloads/astrometry.net-0.46.tar.gz`
-
-`gunzip astrometry.net-0.46.tar.gz`
-
-`tar -xvf astrometry.net-0.46.tar`
-
-`cd astrometry.net-0.46`
-
-`make`
-
-`make extra`
-
-`sudo make install`
+    sudo aptitude install astrometry.net
 
 Note that the `solve-field` executable is now in `/usr/local/astrometry/bin/solve-field` and is not necessarily in your path.  Add `/usr/local/astrometry/bin` to your path if you want it to be in your path.
 
