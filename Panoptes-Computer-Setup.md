@@ -80,43 +80,43 @@ gphoto2 is lagging way behind in the repos for Ubuntu. Fortunately, there is an 
 
 In addition to fftw and atlas, SCAMP requires CDSclient and PLPlot:
 
-`sudo aptitude install fftw3 fftw3-dev`
+    sudo aptitude install fftw3 fftw3-dev
 
-`sudo aptitude install libatlas-base-dev libatlas-dev`
+    sudo aptitude install libatlas-base-dev libatlas-dev
 
-`wget http://cdsarc.u-strasbg.fr/ftp/pub/sw/cdsclient.tar.gz`
+    wget http://cdsarc.u-strasbg.fr/ftp/pub/sw/cdsclient.tar.gz
 
-`gunzip cdsclient.tar.gz`
+    gunzip cdsclient.tar.gz
 
-`tar -xvf cdsclient.tar`
+    tar -xvf cdsclient.tar
 
-`cd cdsclient-3.80/`
+    cd cdsclient-3.80/
 
-`./configure`
+    ./configure
 
-`make`
+    make
 
-`sudo make install`
+    sudo make install
 
 Install PLPlot with aptitude:
 
-`sudo aptitude install libplplot-dev`
+    sudo aptitude install libplplot-dev
 
 Get the latest version of SCAMP from the astromatic web site:
 
-`wget http://www.astromatic.net/download/scamp/scamp-2.0.4.tar.gz`
+    wget http://www.astromatic.net/download/scamp/scamp-2.0.4.tar.gz
 
-`gunzip scamp-2.0.4.tar.gz`
+    gunzip scamp-2.0.4.tar.gz
 
-`tar -xvf scamp-2.0.4.tar`
+    tar -xvf scamp-2.0.4.tar
 
-`cd scamp-2.0.4`
+    cd scamp-2.0.4
 
-`./configure --with-atlas-libdir=/usr/lib/atlas-base --with-atlas-incdir=/usr/include/atlas --with-fftw-libdir=/usr/lib --with-fftw-incdir=/usr/include --with-plplot-libdir=/usr/lib --with-plplot-incdir=/usr/include/plplot`
+    ./configure --with-atlas-libdir=/usr/lib/atlas-base --with-atlas-incdir=/usr/include/atlas --with-fftw-libdir=/usr/lib --with-fftw-incdir=/usr/include --with-plplot-libdir=/usr/lib --with-plplot-incdir=/usr/include/plplot
 
-`make`
+    make
 
-`sudo make install`
+    sudo make install
 
 ##### SWarp
 
