@@ -9,11 +9,9 @@ When it asks to set up a user, you are free to provide any info you want for the
 
 **Username:** panoptes
 
-## Initial Steps
+### Initial Steps
 The following steps are done in a terminal. For Ubuntu, go to the system menu and type `byobu`, which is terminal with fancy features.
 
-
-#### System Update
 The first thing to do after a base install is perform a system update, make sure `aptitude` and `openssh-server` is installed for remote access, and then reboot the system to make sure it is all working. We use aptitude for package management as it is a little easier than `apt-get`.
 
 ```shell
@@ -27,6 +25,9 @@ sudo aptitude install openssh-server
 # Install some essentials for building modules
 sudo aptitude install build-essential
 
+# Install additional useful software
+sudo aptitude install git htop
+
 # Upgrade system
 sudo aptitude full-upgrade
 
@@ -34,7 +35,8 @@ sudo aptitude full-upgrade
 sudo reboot
 ```
 
-#### Python
+## Setup Development Environment
+#### Python 
 We use the Anaconda Scientific Python distribution to handle all the Python installs and keep us up-to-date. This installs for an individual user and will not interfere with the OS Python. Make sure you install as the `panoptes` user. Python 3.4 installer link given below but may need to check [Anaconda website](http://continuum.io/downloads#py34).
 
 ```shell
@@ -52,22 +54,19 @@ Make sure you are using the Python distribution from Anaconda by typing `python 
 ```shell
 # Update the anaconda distribution
 conda update conda
+
+# Check your python version
+python -V
 ```
 
 #### Additional Python Modules
-There are a few modules that don't come with Anaconda that we want to install using `pip`. 
+There are a few modules that don't come with Anaconda that we want to install using `pip`. We do this from within the `<POCS>` working directory:
 
 ```shell
-pip install pyephem # Star positions
-pip install pyserial # Serial communication
+pip install -r requirements.txt
 ```
 
 #### Additional Software
-Install the following additional software:
-
-```shell
-sudo aptitude install git htop
-```
 
 ##### gphoto2
 gphoto2 is lagging way behind in the repos for Ubuntu. Fortunately, there is an easy-to-use update script located [here](https://github.com/gonzalo/gphoto2-updater) but you can just run the following command:
@@ -106,7 +105,7 @@ make
 sudo make install
 ```
 
-Install PLPlot with aptitude:
+##### PLPlot
 
 ```shell
 sudo aptitude install libplplot-dev
@@ -134,12 +133,11 @@ sudo make install
 sudo aptitude install swarp
 ```
 
-#### Astrometry.net
+##### Astrometry.net
 
 ```shell
 sudo aptitude install astrometry.net
 ```
-
 ##### Astrometry.net indicies
 
 There are several options for index files for the astrometry.net solver.  Based on a note on the web page indicating that they are better for wide field images, we choose the index files from:  http://broiler.astrometry.net/~dstn/4100/
@@ -153,4 +151,3 @@ sudo wget -A fits -m -l 1 -nd http://broiler.astrometry.net/~dstn/4100/
 ```
 
 This will get all fits files from the directory.
-
