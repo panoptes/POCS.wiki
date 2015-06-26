@@ -26,7 +26,7 @@ sudo aptitude install openssh-server
 sudo aptitude install build-essential
 
 # Install additional useful software
-sudo aptitude install git htop
+sudo aptitude install git htop mongodb
 
 # Upgrade system
 sudo aptitude full-upgrade
