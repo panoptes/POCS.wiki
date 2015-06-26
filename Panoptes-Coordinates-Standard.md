@@ -11,31 +11,6 @@ We should use astropy.coordinates objects as the standard way of storing coordin
 3. Conversion to other coordinate systems is available (i.e. galactic) should we later see a need for it.
 
 
-
-## Coordinates Sent to a Mount ##
-
-When the methods of the mount class communicate (via serial) with the mount hardware, we strongly encourage the author of the code for that particular mount type (i.e. Orion, Celestron, Meade, etc.) to **communicate with the mount using physical mount coordinates**:  Hour Angle (HA) and Declination.  There are several advantages to this:
-
-1. Keeping all calculations relating to the conversion between J2000 (RA and Dec) to physical coordinates (HA and Dec) means that those calculations will always be consistent because we will know which corrections have been handled (i.e. precession to Jnow, refraction correction, etc.),
-2. Issuing slew commands in physical coordinates relieves the author of the code for the individual mount type of having to insert checks for the internal mount time and location values.  This avoids potential confusion of the mount time and location are not matched to the time and location POCS.
-3. Using physical cordinates means that the same serial slew command to the mount can also be used for parking.
-
-
-
-## Coordinate Conversions ##
-
-Because we will need to convert between J2000 coordinates and physical mount coordinates for all mounts, we should have a utility which does that conversion which all mounts use (rather than reproduce it for each mount).  We need a method, probably as part of the observatory class, which takes in J2000 coordinates and returns HA and Dec.
-
-To begin with I think this should:
-
-1. Convert from J2000 to Jnow
-2. Convert Jnow to HA and Dec
-
-We can later add things like atmospheric refraction correction, geocentric vs. topocentric coordinates, etc. as we see fit.
-
-
-
-
 ## Tracking Issues ##
 
 Handling tracking properly requires some thought and planning.  First, let me state one obvious thing: we can not necessarily separate a slew command from a tracking command because if we wait until a slew is complete before then issuing a start tracking command, then the delay will allow the target to drift away before tracking starts.  We need to do a bit of background research to handle this properly for each mount.
@@ -48,7 +23,7 @@ We need to check how the mounts expect the sequence of slewing and tracking comm
 
 ## Pointing Model ##
 
-We want to allow for later development of a pointing correction model.  This might be part of a utils package, but we need to account for it here.  I've not written one of these before, but I suggest that the pointing model method take the HA and Dec as input, then output a corrected HA and Dec.  In this case, it can be inseted in to the slew_to_coordinates() method of each mount, right before the command is sent to the mount hardware.
+We want to allow for later development of a pointing correction model.  This might be part of a utils package, but we need to account for it here.  I've not written one of these before, but I suggest that the pointing model method take the RA and Dec as input, then output a corrected RA and Dec.  In this case, it can be inseted in to the slew_to_coordinates() method of each mount, right before the command is sent to the mount hardware.
 
 We may want to implement an empty model right away which simply takes HA and Dec in and returns the same values.  We can then have this in the mount methods as a placeholder.
 
