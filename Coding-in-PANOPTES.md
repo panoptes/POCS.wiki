@@ -44,7 +44,20 @@ tail -f panoptes.log
 _**TODO:** How to change running log levels_
 
 ### Interactive Shell
-While doing development, it is often easiest to use the object interactively. [IPython](http://ipython.org/)...
+While doing development, it is often easiest to use the object interactively. [IPython](http://ipython.org/) is an interactive python shell that offers some nifty features.
+
+```Shell
+CD $POCS
+
+ipython
+```
+From here you will be in a running shell. To get started:
+
+```Python
+>>> import panoptes.panoptes as panoptes
+>>> pan = panoptes.Panoptes()
+```
+
 
 ### Web Server
 
