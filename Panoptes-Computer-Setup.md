@@ -31,6 +31,9 @@ sudo aptitude install git htop mongodb
 # Upgrade system
 sudo aptitude full-upgrade
 
+# Add Dialout Group
+sudo adduser panoptes dialout
+
 # Reboot for fun
 sudo reboot
 ```
