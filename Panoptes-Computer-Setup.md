@@ -59,13 +59,6 @@ conda update conda
 python -V
 ```
 
-#### Additional Python Modules
-There are a few modules that don't come with Anaconda that we want to install using `pip`. We do this from within the `<POCS>` working directory:
-
-```shell
-pip install -r requirements.txt
-```
-
 #### Additional Software
 
 ##### gphoto2
