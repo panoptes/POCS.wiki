@@ -23,6 +23,13 @@ cd $POCS
 
 We will refer to ```$POCS``` as the directory that contains the working files from github.
 
+### Required Modules
+Install the required Python modules for python:
+
+```Shell
+pip install -r $POCS/requirements.txt
+```
+
 ### Log Files
 You usually want to watch the log file from within the working directory itself:
 
@@ -35,13 +42,6 @@ tail -f panoptes.log
 ```
 
 _**TODO:** How to change running log levels_
-
-### Required Modules
-Install the required Python modules for python:
-
-```Shell
-pip install -r $POCS/requirements.txt
-```
 
 ### Interactive Shell
 While doing development, it is often easiest to use the object interactively. [IPython](http://ipython.org/)...
