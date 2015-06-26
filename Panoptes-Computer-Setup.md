@@ -10,7 +10,7 @@ When it asks to set up a user, you are free to provide any info you want for the
 **Username:** panoptes
 
 ## Initial Steps
-The following steps are done in the Terminal.
+The following steps are done in a terminal. For Ubuntu, go to the system menu and type `byobu`, which is terminal with fancy features.
 
 
 #### System Update
