@@ -1,8 +1,13 @@
 # Overview
 These are instructions for setting up the computer software for a PANOPTES baseline unit. Current implementation is on an Intel NUC although POCS should be hardware agnostic.
 
-## Update NUC BIOS
-Depending on when you ordered the NUC you might need to update the BIOS...
+## NUC Setup
+
+We need to do a couple of things on the NUC to get it set up.
+
+* Update BIOS
+* Enable reboot on power loss
+* Enable network boot
 
 ## Base OS Install
 
