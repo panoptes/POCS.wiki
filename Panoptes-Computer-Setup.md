@@ -46,7 +46,7 @@ sudo adduser panoptes dialout
 sudo reboot
 ```
 
-## Setup Development Environment
+## Project Requirements
 #### Python 
 We use the Anaconda Scientific Python distribution to handle all the Python installs and keep us up-to-date. This installs for an individual user and will not interfere with the OS Python. Make sure you install as the `panoptes` user. Python 3.4 installer link given below but may need to check [Anaconda website](http://continuum.io/downloads#py34).
 
