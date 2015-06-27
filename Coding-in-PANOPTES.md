@@ -4,7 +4,7 @@ This document will present an overview of how to get started coding within Proje
 The first thing to do is make sure you have a suitable environment for development.
 
 #### Software Requirements
-See [Setup Development Environment](https://github.com/panoptes/POCS/wiki/Panoptes-Computer-Setup#setup-development-environment)
+See [Project Requirements](https://github.com/panoptes/POCS/wiki/Panoptes-Computer-Setup#project-requirements)
 
 ### Getting the Project
 ```Shell
