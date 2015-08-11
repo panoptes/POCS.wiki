@@ -7,7 +7,7 @@ Have you bootstrapped your system?
 wget https://raw.githubusercontent.com/panoptes/Hardware/master/bootstrap.sh && bash bootstrap.sh
 ```
 
-This will install all required software, download the repositories, and set up all the relevant environment variables that you need. In particular, it assumes you have something like the following:
+This will install all required software, download the repositories, and set up all the relevant environment variables that you need. In particular, it assumes you have something like the following in your `.bashrc`:
 
 ```shell
 export PANDIR=/var/panoptes/
