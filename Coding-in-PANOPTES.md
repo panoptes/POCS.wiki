@@ -60,10 +60,16 @@ running build_scripts
 ...<truncated>
 
 ============ 1 passed in 0.14 seconds ============
-
 ```
 
 See the [testing guidelines](http://astropy.readthedocs.org/en/latest/development/testguide.html) for much more.
+
+To run the entire test suite:
+
+```shell
+$ cd $POCS
+$ python setup.py test --coverage
+```
 
 ## Interactive Shell
 While doing development, it is often easiest to use the object interactively. [IPython](http://ipython.org/) is an interactive python shell that offers some nifty features.
