@@ -4,43 +4,29 @@ This document will present an overview of how to get started coding within Proje
 The first thing to do is make sure you have a suitable environment for development.
 
 #### Software Requirements
-See [Project Requirements](https://github.com/panoptes/POCS/wiki/Panoptes-Computer-Setup#project-requirements)
+Have you bootstrapped your system? 
 
-### Getting the Project
-```Shell
-# Make a directory for Project PANOPTES
-mkdir ~/panoptes && cd ~/panoptes/
-
-# Clone the POCS repo
-git clone https://github.com/panoptes/POCS.git
-
-# Add a permanent variable to refer to project
-echo 'export POCS=~/panoptes/POCS' >> ~/.bashrc && source ~/.bashrc
-
-# Change to project directory
-cd $POCS
+```shell
+wget https://raw.githubusercontent.com/panoptes/Hardware/master/bootstrap.sh && bash bootstrap.sh
 ```
 
-We will refer to ```$POCS``` as the directory that contains the working files from github.
+This will install all required software, download the repositories, and set up all the relevant environment variables that you need. In particular, it assumes you have something like the following:
 
-### Required Modules
-Install the required Python modules for python:
-
-```Shell
-pip install -r $POCS/requirements.txt
+```shell
+export PANDIR=/var/panoptes/
+export POCS=$PANDIR/POCS                                                                                                         
+export PIAA=$PANDIR/PIAA                                                                                                          
+export PACE=$PANDIR/PACE
 ```
+
+We will refer to these as `$POCS`, `$PANDIR`, etc. below.
 
 ### Log Files
-You usually want to watch the log file from within the working directory itself:
+Log files are stored in `$POCS/logs/`.  To watch the main log file:
 
-```Shell
-# Go to project directory
-cd $POCS
-
-# Follow the log file. It should have pretty colors.
-tail -f panoptes.log
+```shell
+tail -f $POCS/logs/panoptes.log
 ```
-
 _**TODO:** How to change running log levels_
 
 ### Interactive Shell
@@ -58,7 +44,4 @@ From here you will be in a running shell. To get started:
 >>> pan = panoptes.Panoptes()
 ```
 
-
-### Web Server
-
-### 
+_**TODO:** Better description_
