@@ -1,10 +1,10 @@
 Welcome to the POCS (Panoptes Observatory Control System) wiki!
 
-#### Standards
+#### Standards / Practices
 
-* [[Panoptes Coordinates Standard]]
+* [[Panoptes Coordinate Standard]]
 
-### Hardware Instructions
+#### Hardware Instructions
 
 * [[Computer Enclosure]]
  * [[Building the box]]
@@ -17,5 +17,6 @@ Welcome to the POCS (Panoptes Observatory Control System) wiki!
  * [[Setting up the mount]]
 
 #### Software Development
+
  * [[Panoptes Computer Setup]]
  * [[Coding in PANOPTES]]
