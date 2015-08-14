@@ -1,6 +1,6 @@
 Welcome to the POCS (Panoptes Observatory Control System) wiki!
 
-## Standards / Practices  
+#### Standards / Practices  
 
 * [[Panoptes Coordinate Standard]]
 
