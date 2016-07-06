@@ -4,6 +4,20 @@ This document will present an overview of how to get started coding within Proje
 
 PANOPTES units are running Ubuntu 16.04. Most development could probably be done on any OS assuming Python and required modules are properly installed (see below). Plugging in devices for development is probably best done with a linux machine.
 
+## Environment Variables
+
+The following variables (with defaults shown) are expected to be defined in the environment (e.g. `$HOME/.bashrc`):
+
+```shell
+PANUSER=panoptes
+PANDIR=/var/panoptes  # Main Dir
+PANLOG=$PANDIR/logs  # Log files
+POCS=$PANDIR/POCS  # Main Observatory Control
+PAWS=$PANDIR/PAWS  # Web Interface                                                                                                          
+```
+
+We will refer to these as `$POCS`, `$PANDIR`, etc. below.
+
 ## Python
 
 We recommend a newer python (3.5) separate from whatever system python is already installed. The simplest way to do this is with the [Anaconda Installer](https://www.continuum.io/downloads).
@@ -30,20 +44,6 @@ _**TODO:** Install instructions_
 ## Repositories
 
 [POCS](http://github.com/panoptes/POCS) (Observatory Control Software) and [PAWS](http://github.com/panoptes/PAWS) (Administrative Web Site) will be the primary repositories.
-
-## Environment Variables
-
-The following variables (with defaults shown) are expected to be defined in the environment (e.g. `$HOME/.bashrc`):
-
-```shell
-PANUSER=panoptes
-PANDIR=/var/panoptes  # Main Dir
-PANLOG=$PANDIR/logs  # Log files
-POCS=$PANDIR/POCS  # Main Observatory Control
-PAWS=$PANDIR/PAWS  # Web Interface                                                                                                          
-```
-
-We will refer to these as `$POCS`, `$PANDIR`, etc. below.
 
 ## Log Files
 Log files are stored in `$PANDIR/logs/`.  To watch the main log file:
