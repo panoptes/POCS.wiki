@@ -14,6 +14,18 @@ _**TODO:** Make requirements.txt_
 
 ## Additional Software
 
+_**TODO:** Install instructions_
+
+* git
+* mongodb
+* astrometry.net (for plate solving)
+* dcraw (for fits)
+* cjpeg-tools (for pretty)
+
+## Repositories
+
+[POCS](http://github.com/panoptes/POCS) (Observatory Control Software) and [PAWS](http://github.com/panoptes/PAWS) (Administrative Web Site) will be the primary repositories.
+
 ## Environment Variables
 
 The following variables (with defaults shown) are expected to be defined in the environment (e.g. `$HOME/.bashrc`):
