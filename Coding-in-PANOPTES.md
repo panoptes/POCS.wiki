@@ -10,7 +10,12 @@ We recommend a newer python (3.5) separate from whatever system python is alread
 
 ## Python Libraries
 
-_**TODO:** Make requirements.txt_
+Install the required libraries via the `requirements.txt` file:
+
+```shell
+> cd $POCS
+> pip install -r requirements.txt
+```
 
 ## Additional Software
 
