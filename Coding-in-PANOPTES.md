@@ -72,7 +72,7 @@ def test_no_config():
     """ Creates an Observatory without a config file. We expect this to
     fail with an AssertionError because an Observatory requires a config.
      """
-    with pytest.raises(AssertionError):
+    with pytest.raises(TypeError):
         obs_1 = Observatory()
 ```
 
@@ -90,13 +90,11 @@ running build_scripts
 ============ 1 passed in 0.14 seconds ============
 ```
 
-See the [testing guidelines](http://astropy.readthedocs.org/en/latest/development/testguide.html) for much more.
-
 To run the entire test suite:
 
 ```shell
 $ cd $POCS
-$ python setup.py test --coverage
+$ python setup.py test
 ```
 
 ## Interactive Shell
