@@ -40,7 +40,7 @@ _**TODO:** Install instructions_
 * gphoto2 (for camera control; see [gphoto2-updater](https://github.com/gonzalo/gphoto2-updater))
 * astrometry.net (for plate solving)
 * dcraw (for fits)
-* cjpeg-tools (for pretty)
+* exiftool (for pretty)
 
 ## Repositories
 
