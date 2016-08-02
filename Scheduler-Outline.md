@@ -1,5 +1,8 @@
 # POCS Scheduling
 
+
+# **NOTE: Scheduling is under review and all of the below might change**
+
 ## Scheduling Scheme
 
 The basic function of the scheduler is to return an instance of a target object (described below) which is chosen as the most appropriate target to observe at the time.  As different science projects will want different scheduling schemes and even a single project may want to tweak its scheduling scheme based on actual performance we need a flexible, but simple method for implementing and changing the scheduler.
