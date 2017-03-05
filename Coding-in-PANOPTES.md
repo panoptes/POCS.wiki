@@ -6,7 +6,7 @@ PANOPTES units are running Ubuntu 16.04. Most development could probably be done
 
 ## Environment Variables
 
-The following variables (with defaults shown) are expected to be defined in the environment (e.g. `$HOME/.bashrc`):
+The following variables (with defaults shown) are expected to be defined in the environment (e.g. `$HOME/.bashrc` or `$HOME/.profile` if on Macs):
 
 ```shell
 PANUSER=panoptes
