@@ -13,9 +13,19 @@ Given a PANOPTES unit running PAWS and POCS shells, do the following:
 
 1. Open a page on PAWS (port 8888, e.g. http://localhost:8888 if logged into the NUC directly).
 2. Setup the unit by running `setup_pocs` in 
-2. In the pocs_shell, type web_listen so that POCS listens for messages from PAWS, thus enabling PAWS to take actions. This will also make some action buttons appear at the bottom of PAWS:
-3. Click the "Unpark" button, which should move the mount to the home position (i.e. facing towards Polaris).
-4. Click the "Polar Align" button
+3. In the pocs_shell, type web_listen so that POCS listens for messages from PAWS, thus enabling PAWS to take actions. This will also make some action buttons appear at the bottom of PAWS:
+
+4. Click the "Unpark" button, which should move the mount to the home position (i.e. facing towards Polaris).
+5. Click the "Polar Align" button. 
+
+This will run through one test, first taking pictures of polaris without moving the mount, generating a "star trails image rotating around Polaris. It will then move the RA axis to the eastern extreme with the camera still pointed toward Polaris and perform a nearly 180 degree slew, while exposing the cameras, until the camera box is positioned on the western extreme but with the box still pointing to the north. The mount will then go in the opposite direction doing the same task and finally return to home.
+
+The images from the RA axis rotation will be overlayed with the image from the stationary "star trails" image. The offset between the two images will show the displacement in altiutde along with a red arrow that indicates the direction the altitude should be adjusted.
+
+After adjustment the procedure can be immediately repeated by pressing the "Polar Align" button again.  When the entire procedure is complete, press the "Park" button to park the mount.  In `pocs_shell` type `Ctrl-c` to exit the `web_listen` command. (Note that cancelling will send the mount to park if the Park button wasn't pressed but pressing the button should be the default).
+
+
+
 
 An example session:
 ```bash
