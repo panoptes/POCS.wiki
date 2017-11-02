@@ -27,8 +27,8 @@ After adjustment the procedure can be immediately repeated by pressing the "Pola
 
 
 
-An example session:
-```bash
+An example session (`ganymede` is the name of the machine running this unit):
+```python
 ➜  POCS git:(develop) ✗ bin/pocs_shell
 Welcome to POCS Shell! Type ? for help
 POCS > setup_pocs --simulator=all
