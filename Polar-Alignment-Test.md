@@ -1,4 +1,4 @@
-# Polar Alignment Background
+# Polar Alignment Procedure
 Written by James Synge based on description by Wilfred Gee
 
 ## Overview
