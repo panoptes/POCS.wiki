@@ -11,8 +11,8 @@ A comparison of the rotation axis of two images was also performed. For the firs
 Given a PANOPTES unit running PAWS and POCS shells, do the following:
 
 1. Open a page on PAWS (port 8888, e.g. http://localhost:8888 if logged into the NUC directly).
-2. Setup the unit by running `setup_pocs` in 
-3. In the pocs_shell, type web_listen so that POCS listens for messages from PAWS, thus enabling PAWS to take actions. This will also make some action buttons appear at the bottom of PAWS:
+2. Setup the unit by running `setup_pocs` in the pocs_shell.
+3. Type `web_listen` so that POCS listens for messages from PAWS, thus enabling PAWS to take actions. This will also make some action buttons appear at the bottom of PAWS:
 
 4. Click the "Unpark" button, which should move the mount to the home position (i.e. facing towards Polaris).
 5. Click the "Polar Align" button. 
