@@ -7,7 +7,7 @@ A comparison of the rotation axis of two images was also performed. For the firs
 
 ## Procedure
 
-> :exclamation: Before a drift alignment test is performed make sure your mount can go to the Home position (axis vertical, looking at Polaris) properly. The procedure below will move the mount from one extreme position to the other based off the center being the Home position.
+> :exclamation: Before a drift alignment test is performed make sure your mount can go roughly to the Home position (axis vertical, looking at Polaris) properly. The procedure below will move the mount from one extreme position to the other based off the center being roughly the Home position. The point of the procedure below is to do small refinements to this position.
 
 Given a PANOPTES unit running PAWS and POCS shells, do the following:
 
