@@ -1,8 +1,6 @@
-Written by James Synge based on description by Wilfred Gee
-
 ## Overview
 
-A comparison of the rotation axis of two images was also performed. For the first image the camera is held fixed while pointing its alignment toward the celestial pole while allowing the celestial sphere to rotate, whereas in the second image the declination axis is fixed and the mount is rotated on the RA axis. The center of rotation from the first image can be compared to the center of rotation from the second image, giving an altitude offset between the two images. Similarly, the shape of the arc that is generated from the stars will tell you about the azimuthal alignment. See below for details
+This procedure will do a comparison of the rotation axis of two separate images. For the first image the camera is held fixed while pointing its alignment toward the celestial pole (no RA or Dec movement) while allowing the celestial sphere to rotate. In the second image the Declination axis is fixed and the mount is rotated on the RA axis from east-to-west (and back). The center of rotation from the first image can be compared to the center of rotation from the second image, giving an altitude offset between the two images. Additionaly, the shape of the arc that is generated from the stars will tell you about the azimuthal alignment. See below for details.
 
 ## Procedure
 
