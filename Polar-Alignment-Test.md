@@ -14,6 +14,8 @@ Given a PANOPTES unit running PAWS and POCS shells, do the following:
 2. Setup the unit by running `setup_pocs` in the pocs_shell.
 3. Type `web_listen` so that POCS listens for messages from PAWS, thus enabling PAWS to take actions. This will also make some action buttons appear at the bottom of PAWS:
 
+![](https://github.com/panoptes/panoptes.github.io/blob/master/images/drift_align/paws-buttons.png)
+
 4. Click the "Unpark" button, which should move the mount to the home position (i.e. facing towards Polaris).
 5. Click the "Polar Align" button. 
 
