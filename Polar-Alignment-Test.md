@@ -33,7 +33,7 @@ Given a PANOPTES unit running PAWS and POCS shells, do the following:
 4. Click the "Unpark" button, which should move the mount to the home position (i.e. facing towards Polaris).
 5. Click the "Polar Align" button. 
 
-This will run through one test, which performs the following:
+This will run through one test, which performs the following (see images below):
 
 1. Take a 30 second image with the mount in the Home position and pointed toward the pole.
 2. Move the mount until the RA axis horizontal and the cameras are still pointed toward pole.
@@ -45,6 +45,12 @@ The image pointed at the pole will be plate-solved in order to determine the XY 
 The images from the RA axis rotation, which will feature a prominent star-arc, will be overlayed with the image from the celestial pole. The XY pixel offset between the two images will show the displacement in altitude along with a red arrow that indicates the direction the altitude should be adjusted.
 
 After adjustment the procedure can be immediately repeated by pressing the "Polar Align" button again.  When the entire procedure is complete, press the "Park" button to park the mount.  In `pocs_shell` type `Ctrl-c` to exit the `web_listen` command. (Note that cancelling will send the mount to park if the Park button wasn't pressed but pressing the button should be the default).
+
+![](https://github.com/panoptes/panoptes.github.io/blob/master/images/drift_align/pan006-02.png)
+![](https://github.com/panoptes/panoptes.github.io/blob/master/images/drift_align/pan006-03.png)
+![](https://github.com/panoptes/panoptes.github.io/blob/master/images/drift_align/pan006-04.png)
+![](https://github.com/panoptes/panoptes.github.io/blob/master/images/drift_align/pan006-05.png)
+![](https://github.com/panoptes/panoptes.github.io/blob/master/images/drift_align/pan006-06.png)
 
 An example session (`ganymede` is the name of the machine running this unit):
 ```bash
