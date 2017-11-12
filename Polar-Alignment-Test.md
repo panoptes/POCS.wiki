@@ -20,7 +20,7 @@ This procedure also relies on the ability to plate-solve the polar image that is
 
 ## Procedure
 
-> :warning: It is assumed you are keeping a close eye on the unit during this entire procedure.
+> :warning: It is assumed you are keeping a close eye on the unit during this entire procedure. If at any time it looks like the mount or camera box might collide with the pier you should immediately turn off the mount power and resolve the issue.
 
 Given a PANOPTES unit running PAWS and POCS shells, do the following:
 
