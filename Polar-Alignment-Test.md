@@ -48,22 +48,22 @@ After adjustment the procedure can be immediately repeated by pressing the "Pola
 
 <p align="center">
 <a href="https://github.com/panoptes/panoptes.github.io/blob/master/images/drift_align/pan006-02.png" target="_blank">
-<img src="https://github.com/panoptes/panoptes.github.io/blob/master/images/drift_align/pan006-02.png" width="400"></a>
+<img src="https://github.com/panoptes/panoptes.github.io/blob/master/images/drift_align/pan006-02.png"></a>
 </p>
 
 <p align="center">
 <a href="https://github.com/panoptes/panoptes.github.io/blob/master/images/drift_align/pan006-03.png" target="_blank">
-<img src="https://github.com/panoptes/panoptes.github.io/blob/master/images/drift_align/pan006-03.png" width="400"></a>
+<img src="https://github.com/panoptes/panoptes.github.io/blob/master/images/drift_align/pan006-03.png"></a>
 </p>
 
 <p align="center">
 <a href="https://github.com/panoptes/panoptes.github.io/blob/master/images/drift_align/pan006-05.png" target="_blank">
-<img src="https://github.com/panoptes/panoptes.github.io/blob/master/images/drift_align/pan006-05.png" width="400"></a>
+<img src="https://github.com/panoptes/panoptes.github.io/blob/master/images/drift_align/pan006-05.png"></a>
 </p>
 
 <p align="center">
 <a href="https://github.com/panoptes/panoptes.github.io/blob/master/images/drift_align/pan006-06.png" target="_blank">
-<img src="https://github.com/panoptes/panoptes.github.io/blob/master/images/drift_align/pan006-06.png" width="400"></a>
+<img src="https://github.com/panoptes/panoptes.github.io/blob/master/images/drift_align/pan006-06.png"></a>
 </p>
 
 An example session (`ganymede` is the name of the machine running this unit):
