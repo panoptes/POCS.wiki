@@ -80,6 +80,8 @@ Each image represents one iteration of the testing procedure.
 
 > If the altitude is close the red arrow will no longer display. Here we show an aligned altitude but note the displacement on the azimuth.
 
+#### Example Log output
+
 An example session (`ganymede` is the name of the machine running this unit):
 ```bash
 ➜  POCS git:(develop) ✗ bin/pocs_shell
