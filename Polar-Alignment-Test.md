@@ -50,25 +50,35 @@ After adjustment the procedure can be immediately repeated by pressing the "Pola
 
 Here is an example session from PAN006 where both the altitude and azimuth are slightly misaligned. The images below correct for altitude but not the azimuth, as can be seen by the horizontal distance between the red (where mount is pointing) and green (celestial pole) dots. The goal is to get the red dot to be as close as possible to the green dot.
 
+Each image represents one iteration of the testing procedure.
+
 <p align="center">
 <a href="https://github.com/panoptes/panoptes.github.io/blob/master/images/drift_align/pan006-02.png" target="_blank">
 <img src="https://github.com/panoptes/panoptes.github.io/blob/master/images/drift_align/pan006-02.png"></a>
 </p>
+
+> In this first image the mount is pointed too high and the red arrow indicates the altitude knob should be adjusted to lower the mount.
 
 <p align="center">
 <a href="https://github.com/panoptes/panoptes.github.io/blob/master/images/drift_align/pan006-03.png" target="_blank">
 <img src="https://github.com/panoptes/panoptes.github.io/blob/master/images/drift_align/pan006-03.png"></a>
 </p>
 
+> After adjusting the altitude we have over-corrected and gone slightly too low.
+
 <p align="center">
 <a href="https://github.com/panoptes/panoptes.github.io/blob/master/images/drift_align/pan006-05.png" target="_blank">
 <img src="https://github.com/panoptes/panoptes.github.io/blob/master/images/drift_align/pan006-05.png"></a>
 </p>
 
+> Getting closer
+
 <p align="center">
 <a href="https://github.com/panoptes/panoptes.github.io/blob/master/images/drift_align/pan006-06.png" target="_blank">
 <img src="https://github.com/panoptes/panoptes.github.io/blob/master/images/drift_align/pan006-06.png"></a>
 </p>
+
+> If the altitude is close the red arrow will no longer display. Here we show an aligned altitude but note the displacement on the azimuth.
 
 An example session (`ganymede` is the name of the machine running this unit):
 ```bash
