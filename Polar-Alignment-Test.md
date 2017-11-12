@@ -46,6 +46,10 @@ The images from the RA axis rotation, which will feature a prominent star-arc, w
 
 After adjustment the procedure can be immediately repeated by pressing the "Polar Align" button again.  When the entire procedure is complete, press the "Park" button to park the mount.  In `pocs_shell` type `Ctrl-c` to exit the `web_listen` command. (Note that cancelling will send the mount to park if the Park button wasn't pressed but pressing the button should be the default).
 
+#### Example Images
+
+Here is an example session from PAN006 where both the altitude and azimuth are slightly misaligned. The images below correct for altitude but not the azimuth, as can be seen by the horizontal distance between the red (where mount is pointing) and green (celestial pole) dots. The goal is to get the red dot to be as close as possible to the green dot.
+
 <p align="center">
 <a href="https://github.com/panoptes/panoptes.github.io/blob/master/images/drift_align/pan006-02.png" target="_blank">
 <img src="https://github.com/panoptes/panoptes.github.io/blob/master/images/drift_align/pan006-02.png"></a>
