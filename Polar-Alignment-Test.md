@@ -46,11 +46,7 @@ The images from the RA axis rotation, which will feature a prominent star-arc, w
 
 After adjustment the procedure can be immediately repeated by pressing the "Polar Align" button again.  When the entire procedure is complete, press the "Park" button to park the mount.  In `pocs_shell` type `Ctrl-c` to exit the `web_listen` command. (Note that cancelling will send the mount to park if the Park button wasn't pressed but pressing the button should be the default).
 
-![](https://github.com/panoptes/panoptes.github.io/blob/master/images/drift_align/pan006-02.png)
-![](https://github.com/panoptes/panoptes.github.io/blob/master/images/drift_align/pan006-03.png)
-![](https://github.com/panoptes/panoptes.github.io/blob/master/images/drift_align/pan006-04.png)
-![](https://github.com/panoptes/panoptes.github.io/blob/master/images/drift_align/pan006-05.png)
-![](https://github.com/panoptes/panoptes.github.io/blob/master/images/drift_align/pan006-06.png)
+<img src="https://github.com/panoptes/panoptes.github.io/blob/master/images/drift_align/pan006-02.png" width="400">
 
 An example session (`ganymede` is the name of the machine running this unit):
 ```bash
