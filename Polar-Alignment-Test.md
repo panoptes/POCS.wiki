@@ -7,6 +7,8 @@ This procedure will do a comparison of the rotation axis of two separate images.
 #### Mount movement
 You should ensure that your mount is capable of taking itself from the Park position (RA axis horizontal, cameras pointing roughly down) to Home (RA axis vertical, cameras pointing roughly toward Polaris) and back to Park.
 
+The procedure below will move the mount from one extreme position to the other based off the center being roughly the Home position. The point of the procedure below is to do small refinements to this position.
+
 #### Plate-solving
 
 This procedure also relies on the ability to plate-solve the polar image that is taken. You can test this ability by running the following test from the command line:
@@ -18,9 +20,7 @@ This procedure also relies on the ability to plate-solve the polar image that is
 
 ## Procedure
 
-> :warning: Before a drift alignment test is performed make sure your mount can go roughly to the Home position (axis vertical, looking at Polaris) properly. The procedure below will move the mount from one extreme position to the other based off the center being roughly the Home position. The point of the procedure below is to do small refinements to this position.
-
-> :warning: Also note that this procedure will ignore unsafe weather readings. It is assumed you are keeping a close eye on the unit during this entire procedure.
+> :warning: It is assumed you are keeping a close eye on the unit during this entire procedure.
 
 Given a PANOPTES unit running PAWS and POCS shells, do the following:
 
