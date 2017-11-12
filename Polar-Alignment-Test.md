@@ -1,6 +1,20 @@
 ## Overview
 
-This procedure will do a comparison of the rotation axis of two separate images. For the first image the camera is held fixed while pointing its alignment toward the celestial pole (no RA or Dec movement) while allowing the celestial sphere to rotate. In the second image the Declination axis is fixed and the mount is rotated on the RA axis from east-to-west (and back). The center of rotation from the first image can be compared to the center of rotation from the second image, giving an altitude offset between the two images. Additionaly, the shape of the arc that is generated from the stars will tell you about the azimuthal alignment. See below for details.
+This procedure will do a comparison of the rotation axis of two separate images. For the first image the camera is held fixed while pointing its alignment toward the celestial pole (no RA or Dec movement) while allowing the celestial sphere to rotate. In the second image the Declination axis is fixed and the mount is rotated on the RA axis from east-to-west (and back). The center of rotation from the first image (in XY pixel coordinates) can be compared to the center of rotation from the second image, giving an altitude offset between the two images. Additionally, the shape of the arc that is generated from the stars will tell you about the azimuthal alignment. See below for details.
+
+## Prerequisites
+
+#### Mount movement
+You should ensure that your mount is capable of taking itself from the Park position (RA axis horizontal, cameras pointing roughly down) to Home (RA axis vertical, cameras pointing roughly toward Polaris) and back to Park.
+
+#### Plate-solving
+
+This procedure also relies on the ability to plate-solve the polar image that is taken. You can test this ability by running the following test from the command line:
+
+```bash
+> cd $POCS
+> pytest -xv pocs/tests/test_images.py
+```
 
 ## Procedure
 
