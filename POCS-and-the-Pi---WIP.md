@@ -38,6 +38,39 @@ After the reboot, login again as `panoptes`.
 
 No proceed to follow steps 3 and 4 in this [guide on Pi security](http://kamilslab.com/2017/01/29/5-best-basic-security-tips-and-tricks-every-raspberry-pi-user-needs-to-take/) for extra security measures (not required but highly recommended).
 
+### Setup folders and environment variables
+
+Setup the folders that POCS is expecting to find along with the different environment variables used by the software to find these folders.
+
+```
+> echo 'PANDIR="/var/panoptes"; export PANDIR' >> $HOME/.profile
+> echo 'POCS="$PANDIR/POCS"; export POCS' >> $HOME/.profile
+> source $HOME/.profile
+
+> sudo chown -R 777 $PANDIR
+> sudo chown -R panoptes:panoptes $PANDIR
+> mkdir -p ${PANDIR}/logs
+> mkdir -p ${PANDIR}/images
+> mkdir -p ${PANDIR}/temp
+```
+
+### Download POCS
+
+Grab the latest version of POCS:
+
+```
+> wget https://github.com/panoptes/POCS/archive/develop.zip
+
+# Move to our location
+> mv develop.zip $PANDIR
+> unzip develop.zip
+
+# Rename the directory
+> mv POCS-develop POCS
+```
+
+> Note: We are not going to install POCS just yet but we will use some of the files in the directory in the steps below.
+
 ### Install Software
 
 #### gphoto2
@@ -78,3 +111,30 @@ Python 3.4.3 :: Continuum Analytics, Inc.
 ### Create Environment
 
 In order to keep our POCS specific items isolated from anything the Pi itself might need, we create a separate environment for all of our PANOPTES items:
+
+```
+# Go back to home directory
+> cd
+
+# Create environment
+> conda create -n pan-env scipy
+```
+
+The command requires at least one package be specified and since we are using miniconda and on a Pi we don't want to pull in a lot of packages we don't need. We use `scipy` because we know we will need it. The rest of the required options are installed next.
+
+First, we want to activate the new environment and use it by default on the Pi
+
+```
+> echo 'source activate pan-env' >> $HOME/.profile
+> source $HOME/.profile
+```
+
+After you have done this, you will see `pan-env` in your shell. This is represented below as `(pan-env)>` but will most likely appear as `(pan-env)panoptes@camerapi:/home/panoptes $` where the `/home/panoptes` changes according to your current directory.
+
+### Install Python Modules
+The list of modules that POCS requires to run properly is in `$POCS/requirements.txt`. To install these modules we will use the `pip` command, which we first want to upgrade:
+
+```
+(pan-env)> pip install --upgrade pip
+(pan-env)> pip install -r $POCS/requirements.txt
+```
