@@ -138,3 +138,5 @@ The list of modules that POCS requires to run properly is in `$POCS/requirements
 (pan-env)> pip install --upgrade pip
 (pan-env)> pip install -r $POCS/requirements.txt
 ```
+
+This last command can take up to an hour to complete so is a good time to take a break.
