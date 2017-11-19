@@ -108,6 +108,8 @@ After this has finished you need to make your Pi aware of anaconda:
 Python 3.4.3 :: Continuum Analytics, Inc.
 ```
 
+#### Misc software
+
 ### Create Environment
 
 In order to keep our POCS specific items isolated from anything the Pi itself might need, we create a separate environment for all of our PANOPTES items:
