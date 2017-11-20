@@ -6,7 +6,7 @@ Overview of changes:
 * Cleanup of meta items: `setup.py`, version numbers, `PanBase` and import, etc.
 * Creation of releases and packages corresponding to version bumps
 * Simplified install of POCS and system
-* Focus on improving testing of software and hardware
+* Focus on improving testing suite so that tests can be run either to test the software or to test attached hardware.
 * Enforcement of 80 char line length for pep8 conformance
 
 Additionally there are a number of Issues to be developed/resolved that we want to occur in the `v1.x.x` stream. These are identified as part of the [v1.0 Milestone](https://github.com/panoptes/POCS/milestone/2).
