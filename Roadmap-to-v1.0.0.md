@@ -20,3 +20,8 @@ To make this happen a number of steps will be taken:
 5. Continue feature development off `v1.0-beta.0` [Nov-Dec 2017]
 6. Merge `v1.0-beta.0` into `develop`. [Nov-Dec 2017]
 7. Merge `develop` into `master` and generate a `v1.0.0` release. [Jan 2018] 
+8. Continue normal development on `develop` branch with regular merge/release into `master` for each version bump.
+
+> Note that we will be following a [semantic versioning](http://semver.org/) scheme and that every version bump will generate a release (step 8 above).
+
+Going forward both the `develop` and `master` branches will be protected with merges only allowed after proper testing and review.
