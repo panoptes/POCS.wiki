@@ -14,7 +14,7 @@ Additionally there are a number of Issues to be developed/resolved that we want 
 To make this happen a number of steps will be taken:
 
 1. Consolidate POCS, PACE, and PEAS into temporary branch `v1.0-beta.0` in POCS. [complete]
-2. Fix major outstanding bugs in `develop` then merge into `master` and create a `v0.x.x` release. [Nov 2017]
+2. Fix major outstanding bugs in `develop` then merge into `master`. Create a `v0.x.x` release based off `master`. [Nov 2017]
 3. Move PAN001, PAN006, and AstroHuntsman/POCS to `master` branch. [Nov 2017]
 4. Continue to do hotfixes for `v0.x.x` to support PAN001, PAN006, and Huntsman until such time they are able to move to `v1.x.x`. [Nov-Dec 2017]
 5. Continue feature development off `v1.0-beta.0` [Nov-Dec 2017]
