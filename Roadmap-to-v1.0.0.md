@@ -1,0 +1,22 @@
+Moving POCS toward a `v1.0.0` will involve a number of changes to the codebase and how it is managed. This document will outline the desired changes and their effect on development and also offer a projected timeline for those changes.
+
+Overview of changes:
+
+* Consolidation of POCS, PEAS, and PACE repositories
+* Cleanup of meta items: `setup.py`, version numbers, `PanBase` and import, etc.
+* Creation of releases and packages corresponding to version bumps
+* Simplified install of POCS and system
+* Focus on improving testing of software and hardware
+* Enforcement of 80 char line length for pep8 conformance
+
+Additionally there are a number of Issues to be developed/resolved that we want to occur in the `v1.x.x` stream. These are identified as part of the [v1.0 Milestone](https://github.com/panoptes/POCS/milestone/2).
+
+To make this happen a number of steps will be taken:
+
+1. Consolidate POCS, PACE, and PEAS into temporary branch `v1.0-beta.0` in POCS. [complete]
+2. Merge `develop` into `master` and create a `v0.x.x` release. [Nov 2017]
+3. Move PAN001, PAN006, and AstroHuntsman/POCS to `master` branch. [Nov 2017]
+4. Continue to do hotfixes for `v0.x.x` to support PAN001, PAN006, and Huntsman until such time they are able to move to `v1.x.x`. [Nov-Dec 2017]
+5. Continue feature development off `v1.0-beta.0` [Nov-Dec 2017]
+6. Merge `v1.0-beta.0` into `develop`. [Nov-Dec 2017]
+7. Merge `develop` into `master` and generate a `v1.0.0` release. [Jan 2018] 
