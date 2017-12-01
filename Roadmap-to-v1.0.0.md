@@ -7,7 +7,7 @@ Overview of changes:
 * Creation of releases and packages corresponding to version bumps
 * Simplified install of POCS and system
 * Make two explicit testing regimes, one for testing the software via unit tests and the other for testing and validating attached hardware
-* Enforcement of 80 char line length for pep8 conformance
+* Enforcement of ~~80~~ 100 char line length for pep8 conformance
 
 Additionally there are a number of Issues to be developed/resolved that we want to occur in the `v1.x.x` stream. These are identified as part of the [v1.0 Milestone](https://github.com/panoptes/POCS/milestone/2).
 
