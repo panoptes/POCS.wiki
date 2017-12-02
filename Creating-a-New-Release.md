@@ -23,7 +23,7 @@ We want to keep the Changelog up to date with the release so major changes shoul
 > * Easy to link to any section (hence Markdown over plain text).
 > * One sub-section per version.
 > * List releases in reverse-chronological order (newest on top).
-> * Write all dates in YYYY-MM-DD format. (Example: 2012-06-02 for June 2nd, 2012.) It’s international, sensible, and language-independent.
+> * Write all dates in YYYY-MM-DD format. (Example: 2012-06-02 for June 2nd, 2012.) It’s international, sensible, and language-independent. [Use the current UTC date_]
 > * Explicitly mention whether the project follows Semantic Versioning.
 > * Each version should:
 >   * List its release date in the above format.
@@ -45,4 +45,32 @@ Create a pull request against `master` via github. The `master` branch is locked
 
 _Note: This step is done after the above three steps and may or may not be performed by the same individual. Whoever merges the pull request (this step) should also complete the steps below._
 
-After the pull request has passed all tests and has been reviewed it should be merged via github via the "Create a merge commit" option (which is not the default!).
+After the pull request has passed all tests and has been reviewed it should be merged via github via the "Create a merge commit" option (which is not the default!). 
+
+Github should give you the option to delete the release branch on `panoptes/POCS`. It is okay to delete the branch but make note of the following step, which requires the branch to still exist in your fork.
+
+### Step Five: Merge release changes back into develop
+
+The release branch has a number of changes from `develop`. At a minimum this will include the difference in version number and changelog as described above but may also include other commits needed for the release. These changes should be merged back into `develop`:
+
+```
+(panoptes-env) $ git checkout develop
+(panoptes-env) $ git merge --no-ff release-0.5.1
+(panoptes-env) $ git push origin develop
+```
+
+Since this will be in your fork of POCS you will then need to generate a pull request from `yourname/POCS` to `panoptes/POCS`, which will also need to be reviewed by another team member.
+
+After the release branch has successfully been merged into `develop` you are free to delete the release branch from your local fork and from `panoptes/POCS` (if not done in Step Four).
+
+### Step Six: Make a new release
+
+Go to the [Releases](https://github.com/panoptes/POCS/releases) section on github and click the "Draft a new release" button. This will give you the option to create a new tag against a specific branch. Name the tag according to the release but with a `v` appended, e.g. `v0.5.1` and make sure you are tagging the `master` branch, which contains the newly merged code.
+
+For now just put the release version into the "Release title" field and copy the new items in Changelog into the "Describe" field.
+
+### Step Seven: Notify other members
+
+For now just send a message to the `general` and `developers` channel in Slack.
+
+**Congratulations, you've made a new release!**
