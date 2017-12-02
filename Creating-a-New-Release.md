@@ -59,7 +59,7 @@ The release branch has a number of changes from `develop`. At a minimum this wil
 (panoptes-env) $ git push origin develop
 ```
 
-Since this will be in your fork of POCS you will then need to generate a pull request from `yourname/POCS` to `panoptes/POCS`, which will also need to be reviewed by another team member.
+Since this will be in your fork of POCS you will then need to generate a pull request from `yourname/POCS` to `panoptes/POCS`, which will also need to be reviewed by another team member. It is okay to squash this commit.
 
 After the release branch has successfully been merged into `develop` you are free to delete the release branch from your local fork and from `panoptes/POCS` (if not done in Step Four).
 
