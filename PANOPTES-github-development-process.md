@@ -5,6 +5,13 @@ The basic approach is referred to as a triangular workflow, with 3 git repositor
 * origin: This is your clone (fork) of the upstream repo, typically `https://github.com/yourname/POCS`
 * local: This is a clone of your origin repo, residing on your computer, where you will actually do development work.
 
+It is called triangular because changes flow in one direction around the triangle:
+
+* upstream -> local: Get changes from other folks into your local repo.
+* local -> origin: Push your changes into your fork of upstream.
+* origin -> upstream: Create a Push Request (PR) to ask for review of your changes.
+
+
 # One time setup
 
 ## Create origin repo
