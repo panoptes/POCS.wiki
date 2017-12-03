@@ -24,7 +24,7 @@ It is called triangular because changes flow in one direction around the triangl
 
 _We assume here that you're using the git command line, and Unix like commands._
 
-Pick a location where you'll create your clone of the POCS repo. If you are setting up a PANOPTES unit, that would be in the $POCS directory, probably in /var/panoptes/POCS. Alternatively, for a development machine, you might want to create it somewhere under $HOME. For example, if you're working with multiple repos, you might use a naming scheme like:
+Pick a location where you'll create your clone of the POCS repo. If you are setting up a PANOPTES unit, that would be in the $PANDIR directory, probably in `/var/panoptes/`. Alternatively, for a development machine, you might want to create it somewhere under $HOME. For example, if you're working with multiple repos, you might use a naming scheme like:
 
 `$HOME/git/github.com/`_upstream-user_`/`_upstream-repo-name_
 
