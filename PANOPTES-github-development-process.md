@@ -24,18 +24,17 @@ It is called triangular because changes flow in one direction around the triangl
 
 _We assume here that you're using the git command line, and Unix like commands._
 
-Pick a location where you'll create the directory with your copy of the POCS repo. For example, if you're working with multiple repos, you might use a naming scheme like:
+Pick a location where you'll create your clone of the POCS repo. If you are setting up a PANOPTES unit, that would be in the $POCS directory, probably in /var/panoptes/POCS. Alternatively, for a development machine, you might want to create it somewhere under $HOME. For example, if you're working with multiple repos, you might use a naming scheme like:
 
 `$HOME/git/github.com/`_upstream-user_`/`_upstream-repo-name_
 
-If so, you'd create directory `$HOME/git/github.com/panoptes` and `cd` to that directory.
-Next clone the POCS repo:
+If so, you'd hve `POCS=$HOME/git/github.com/panoptes`. Regardless, `mkdir` the parent of your POCS directory, and `cd` to that parent. Next clone the POCS repo:
 
 `git clone https://github.com/yourname/POCS.git   #` **Change yourname to your github user name.** 
 
-This will create directory POCS in the current directory, download the git repo into POCS/.git, and unpack the HEAD commit of the primary branch into directory POCS.
+This will create directory POCS in the current directory, download the git repo into POCS/.git, and checkout the HEAD commit of the primary branch into directory POCS.
 
-**TODO: Add note about the need to setup the push URL, and pointers to github docs.**
+_See [Authenticating to GitHub](https://help.github.com/categories/authenticating-to-github/) for information about how to prove to GitHub who you are when pushing changes back to GitHub._
 
 ## Set upstream repo
 
@@ -70,14 +69,39 @@ Edit whatever files you need to in POCS, and run tests (`cd $POCS; python setup.
 
 This last command will bring up an editor into which you need to add a comment describing your change. If you're just committing a small portion of your overall change, it is common to make it a very brief comment about your WIP (work in progress). For example: "wip - Test is working"
 
+## Pickup changes from upstream
+**Note: This only applies before you `git push` upstream. Don't do this once you've published your change.**
 
-# Pickup changes from upstream
-**Note: This only applies before you `git push` upstream.**
-While you're developing your change, other changes may be merged into upstream/develop. When it is convenient (e.g. 
+While you're developing your change, other changes may be merged into upstream/develop. At appropriate times, you'll pull those changes into your feature development branch:
 
-Once your feature is tested, you'll need to incorporate 
+* `git status`
+* `# git status should say "nothing to commit, working directory clean".`
+* `# Now pull commits from upstream repo into your local repo.`
+* `git fetch upstream`
+* `# Apply your changes on top of the changes made to upstream/develop`
+* `git rebase upstream/develop`
 
-ready for review, you'll want to incorporate any changes that 
+Good times to do this are when you have your code compiling and passing tests, and always immediately before you first publish (push) your feature branch to your origin repo, and from there to the upstream repo.
 
+## First push to origin
 
+`git push --set-upstream origin name-of-feature-branch  # Substitute the actual name of your branch.`
 
+## Create Pull Request
+
+Open https://github.com/yourname/POCS. GitHub will tell you that you have a recently pushed branch from which you can create a Pull Request (PR). Click the **Compare & pull request** button, write a description of the change. Ideally this will include the identifier of a POCS Issue (e.g. #1234 for issue number 1234) so that the PR will be linked to a justification for the change.
+
+## Respond to feedback and make fixes.
+
+## Push Fixes
+
+After you've made the requested changes and checked that tests are still passing, re-push your changes to your origin repo. This will automatically update your Pull Request and trigger the execution of tests.
+
+`git push`
+
+## Merge Upstream Changes If Required
+
+If there are conflicts between your change and other changes that have been merged into upstream/develop (e.g. there are changes to the files that you too are changing), you'll need to merge those upstream changes into your feature branch and resolve the conflicts.
+
+* `git fetch upstream`
+* `git merge upstream/develop`
