@@ -9,7 +9,7 @@ It is called triangular because changes flow in one direction around the triangl
 
 * upstream -> local: Get changes from other folks into your local repo.
 * local -> origin: Push your changes into your fork of upstream.
-* origin -> upstream: Create a Push Request (PR) to ask for review of your changes.
+* origin -> upstream: Create a Pull Request (PR) to ask for review of your changes.
 
 
 # One time setup
