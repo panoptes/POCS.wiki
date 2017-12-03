@@ -46,15 +46,17 @@ You'll be fetching changes made by other contributors from the upstream repo, `h
 
 By feature we mean a new capability, test, bug fix, or documentation update. Ideally the feature is kept as small as possible (i.e. one feature, not a couple of features that were convenient to develop together); it may be code that is tested but otherwise dormant because there are not yet any callers, as changing the callers is another feature.
 
+For any feature you work on there should be a corresponding [Issue](https://github.com/panoptes/POCS/issues). If one doesn't exist you should create one.
+
 ## Create feature development branch
 
 For each feature, you'll want to start with the latest commit (change) on the the develop branch in the upstream repo, so make sure you have that in your repo:
 
 `git fetch upstream`
 
-Next create a branch for working on this feature... and only this feature... based on the latest commit on the upstream repo's develop.
+Next create a branch for working on this feature... and only this feature... based on the latest commit on the upstream repo's develop. Use a descriptive name for the branch and include the Issue number at the end (`nnn` below).
 
-`git checkout -b name-of-feature-branch upstream/develop`
+`git checkout -b name-of-feature-branch-nnn upstream/develop`
 
 ## Develop your change
 
