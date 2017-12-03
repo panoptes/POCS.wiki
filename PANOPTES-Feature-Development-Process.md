@@ -24,15 +24,15 @@ It is called triangular because changes flow in one direction around the triangl
 
 _We assume here that you're using the git command line, and Unix like commands._
 
-Pick a location where you'll create your clone of the POCS repo. If you are setting up a PANOPTES unit, that would be in the $PANDIR directory, probably in `/var/panoptes/`. Alternatively, for a development machine, you might want to create it somewhere under $HOME. For example, if you're working with multiple repos, you might use a naming scheme like:
+Pick a location where you'll create your clone of the POCS repo. If you are setting up a PANOPTES unit, that would be in the `$PANDIR` directory, probably in `/var/panoptes/`. Alternatively, for a development machine, you might want to create it somewhere under $HOME. For example, if you're working with multiple repos, you might use a naming scheme like:
 
 `$HOME/git/github.com/`_upstream-user_`/`_upstream-repo-name_
 
-If so, you'd hve `POCS=$HOME/git/github.com/panoptes`. Regardless, `mkdir` the parent of your POCS directory, and `cd` to that parent. Next clone the POCS repo:
+If so, you'd have `PANDIR=$HOME/git/github.com/panoptes`. Regardless, ensure the `$PANDIR` directory exists or use `mkdir` to create it, and then `cd` to that directory. Next clone the POCS repo:
 
 `git clone https://github.com/yourname/POCS.git   #` **Change yourname to your github user name.** 
 
-This will create directory POCS in the current directory, download the git repo into POCS/.git, and checkout the HEAD commit of the primary branch into directory POCS.
+This will create directory POCS in the current directory, download the git repo into POCS/.git, and checkout the HEAD commit of the primary branch into directory POCS. Your `$POCS` environment variable should point to this directory, i.e. `POCS=${PANDIR}/POCS`.
 
 _See [Authenticating to GitHub](https://help.github.com/categories/authenticating-to-github/) for information about how to prove to GitHub who you are when pushing changes back to GitHub._
 
