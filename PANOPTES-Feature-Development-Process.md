@@ -87,13 +87,13 @@ Good times to do this are when you have your code compiling and passing tests, a
 
 ## First push to origin
 
-`git push --set-upstream origin name-of-feature-branch  # Substitute the actual name of your branch.`
+`git push --set-upstream origin name-of-feature-branch-nnn  # Substitute the actual name of your branch.`
 
 ## Create Pull Request
 
-Open https://github.com/yourname/POCS. GitHub will tell you that you have a recently pushed branch from which you can create a Pull Request (PR). Click the **Compare & pull request** button, write a description of the change. Ideally this will include the identifier of a POCS Issue (e.g. #1234 for issue number 1234) so that the PR will be linked to a justification for the change.
+Open https://github.com/yourname/POCS. GitHub will tell you that you have a recently pushed branch from which you can create a Pull Request (PR). Click the **Compare & pull request** button, write a description of the change. This should include the `nnn` identifier of the POCS Issue with a number sign in front (e.g. #1234 for issue number 1234) so that the PR will be linked to a justification for the change.
 
-## Respond to feedback and make fixes.
+## Respond to feedback and make fixes
 
 ## Push Fixes
 
