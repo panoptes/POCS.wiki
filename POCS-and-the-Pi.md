@@ -115,31 +115,28 @@ wget https://raw.githubusercontent.com/gonzalo/gphoto2-updater/master/gphoto2-up
 ```
 
 #### Anaconda and friends
-[Anaconda](https://anaconda.org/) makes software setup easier. Specifically, it gets us python up and running in a simple fashion and let's us create a default environment for installing other software. The Raspberry Pi is an ARM chip so you can't use the regular version. However, setup is still simple (but can take a while):
+[Anaconda](https://anaconda.org/) makes software setup easier. Specifically, it gets us python up and running in a simple fashion and let's us create a default environment for installing other software. 
+
+The Raspberry Pi has an ARM processor so you can't use the regular version of conda. Luckily there is a setup specifically for the RPi called [Berryconda](https://github.com/jjhelmus/berryconda) that we can use that also provides a number of packages we will need. 
 
 ```
 # Download latest
-wget http://repo.continuum.io/miniconda/Miniconda3-latest-Linux-armv7l.sh
+wget https://github.com/jjhelmus/berryconda/releases/download/v2.0.0/Berryconda3-2.0.0-Linux-armv7l.sh
 
-# Checks for correct download
-sudo md5sum Miniconda3-latest-Linux-armv7l.sh
+# Make the file executable
+chmod +x Berryconda3-2.0.0-Linux-armv7l.sh
 
-# -b agrees to license by default; -p sets installation directory
-sudo /bin/bash Miniconda3-latest-Linux-armv7l.sh -b -p $HOME/miniconda3
+# Run the file. Agree to the license when asked, choose default install directory,
+# and say Yes to appending the PATH to your .bashrc file
+./Berryconda3-2.0.0-Linux-armv7l.sh -b
 ```
 
-After this has finished you need to make your Pi aware of anaconda:
+After this has finished you need to make your Pi aware of anaconda by logging out of the terminal and opening a new one. After you have done this verify your Python version:
 
 ```
-# Add to path
-echo 'export PATH="$HOME/miniconda3/bin:$PATH"' >> $HOME/.profile
-
-# Re-read profile file
-source $HOME/.profile
-
-# Verify python - exact version might differ
+# Verify python - exact version might differ but should be 3.6+
 python -V
-Python 3.4.3 :: Continuum Analytics, Inc.
+Python 3.6.1
 ```
 
 #### Misc software
@@ -161,14 +158,25 @@ The command requires at least one package be specified and since we are using mi
 First, we want to activate the new environment and use it by default on the Pi
 
 ```
-echo 'source activate panoptes-env' >> $HOME/.profile
-source $HOME/.profile
-# You should seem the following output:
-discarding /home/panoptes/miniconda3/bin from PATH
-prepending /home/panoptes/.conda/envs/panoptes-env/bin to PATH
+echo 'source activate panoptes-env' >> $HOME/.bashrc
+source $HOME/.bashrc
 ```
 
 After you have done this, you will see `panoptes-env` in your shell, which will appear something like: `(panoptes-env)panoptes@camerapi:/home/panoptes $` where the `/home/panoptes` changes according to your current directory.
+
+### Install Conda packages
+
+Conda install binary (pre-compiled) versions of packages, which on the Raspberry Pi can save a lot of time. There are a few of the larger Python modules that we want to install via conda. Conda also supports "channels", which are versions of these modules created by the community, that contain some of these packages. For the Raspberry Pi, the best supported is the [rpi channel](https://anaconda.org/rpi/repo), which has packages specifically for the Pi and is made by the same people as Berryconda. We can add the channel as follows. 
+
+```
+conda config --add channels rpi
+```
+
+Now we want to install some packages. Note that this might pull in some other packages as well so you will see a prompt asking you to confirm the install. Type `Y` to confirm when asked.
+
+```
+conda install -c rpi scipy numpy matplotlib scikit-image astropy pytest pyserial pyzmq
+```
 
 ### Install Python Modules
 The list of modules that POCS requires to run properly is in `$POCS/requirements.txt`. To install these modules we will use the `pip` command, which we first want to upgrade:
