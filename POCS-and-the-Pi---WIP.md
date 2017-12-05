@@ -69,6 +69,20 @@ mkdir -p ${PANDIR}/images
 mkdir -p ${PANDIR}/tmp
 ```
 
+### Install dependencies
+
+There are a few required dependencies to install but we first want to update the entire system. This will prompt you to confirm and may take a while to install depending on how out of date your system is:
+
+```
+sudo apt update && sudo apt full-upgrade
+```
+
+Once the above has finished, install the dependencies:
+
+```
+sudo apt install libfreetype6-dev
+```
+
 ### Download POCS
 
 Grab the latest version of POCS:
