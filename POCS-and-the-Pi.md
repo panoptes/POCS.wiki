@@ -186,4 +186,6 @@ pip install --upgrade pip
 pip install -r $POCS/requirements.txt
 ```
 
+Note that you might get a failure on `pygraphviz` for this command. This module isn't strictly necessary and the error can safely be ignored.
+
 This last command can take up to an hour to complete so is a good time to take a break.
