@@ -1,5 +1,8 @@
 **Work in Progress**
 
+***
+
+
 # POCS Setup on a Raspberry Pi
 
 This is intended as a guide for installing software required for the camera box of a running PANOPTES unit. This page assumes you are using a Raspberry Pi 3 Model B with a [Sense Hat](https://www.raspberrypi.org/products/sense-hat/) installed.
