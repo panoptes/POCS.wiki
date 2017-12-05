@@ -144,17 +144,12 @@ First, we want to activate the new environment and use it by default on the Pi
 ```
 echo 'source activate panoptes-env' >> $HOME/.profile
 source $HOME/.profile
-```
-After running the last command you should see the following output and then the environment (`panoptes-env`) should appear as part of your shell:
-
-```
 # You should seem the following output:
 discarding /home/panoptes/miniconda3/bin from PATH
 prepending /home/panoptes/.conda/envs/panoptes-env/bin to PATH
-(panoptes-env) $
 ```
 
-After you have done this, you will see `pan-env` in your shell. This is represented below as `(pan-env)>` but will most likely appear as `(pan-env)panoptes@camerapi:/home/panoptes $` where the `/home/panoptes` changes according to your current directory.
+After you have done this, you will see `panoptes-env` in your shell, which will appear something like: `(panoptes-env)panoptes@camerapi:/home/panoptes $` where the `/home/panoptes` changes according to your current directory.
 
 ### Install Python Modules
 The list of modules that POCS requires to run properly is in `$POCS/requirements.txt`. To install these modules we will use the `pip` command, which we first want to upgrade:
