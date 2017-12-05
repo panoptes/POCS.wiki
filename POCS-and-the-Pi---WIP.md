@@ -23,6 +23,8 @@ sudo adduser panoptes
 
 # Make the new user a power user
 sudo adduser panoptes sudo
+
+# Allow access to the USB devices
 sudo adduser panoptes dialout
 ```
 
