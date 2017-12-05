@@ -74,14 +74,14 @@ mkdir -p ${PANDIR}/tmp
 Grab the latest version of POCS:
 
 ```
-> wget https://github.com/panoptes/POCS/archive/develop.zip
+wget https://github.com/panoptes/POCS/archive/develop.zip
 
 # Move to our location
-> mv develop.zip $PANDIR
-> unzip develop.zip
+mv develop.zip $PANDIR
+unzip develop.zip
 
 # Rename the directory
-> mv POCS-develop POCS
+mv POCS-develop POCS
 ```
 
 > Note: We are not going to install POCS just yet but we will use some of the files in the directory in the steps below.
@@ -92,7 +92,7 @@ Grab the latest version of POCS:
 gphoto2 is used for low-level camera control. Fortunately the setup is simple thanks to the [`gphoto2-updater`](https://github.com/gonzalo/gphoto2-updater) script. Double-check the installation instructions on their site, but it should be as simple as:
 
 ```
-> wget https://raw.githubusercontent.com/gonzalo/gphoto2-updater/master/gphoto2-updater.sh && chmod +x gphoto2-updater.sh && sudo ./gphoto2-updater.sh
+wget https://raw.githubusercontent.com/gonzalo/gphoto2-updater/master/gphoto2-updater.sh && chmod +x gphoto2-updater.sh && sudo ./gphoto2-updater.sh
 ```
 
 #### Anaconda and friends
@@ -100,26 +100,26 @@ gphoto2 is used for low-level camera control. Fortunately the setup is simple th
 
 ```
 # Download latest
-> wget http://repo.continuum.io/miniconda/Miniconda3-latest-Linux-armv7l.sh
+wget http://repo.continuum.io/miniconda/Miniconda3-latest-Linux-armv7l.sh
 
 # Checks for correct download
-> sudo md5sum Miniconda3-latest-Linux-armv7l.sh
+sudo md5sum Miniconda3-latest-Linux-armv7l.sh
 
 # -b agrees to license by default; -p sets installation directory
-> sudo /bin/bash Miniconda3-latest-Linux-armv7l.sh -b -p /home/pi/miniconda3
+sudo /bin/bash Miniconda3-latest-Linux-armv7l.sh -b -p /home/pi/miniconda3
 ```
 
 After this has finished you need to make your Pi aware of anaconda:
 
 ```
 # Add to path
-> echo 'export PATH="$HOME/miniconda3/bin:$PATH"' >> $HOME/.bashrc
+echo 'export PATH="$HOME/miniconda3/bin:$PATH"' >> $HOME/.profile
 
 # Re-read bashrc file
-> source $HOME/.bashrc
+source $HOME/.bashrc
 
 # Verify python - exact version might differ
-> python -V
+python -V
 Python 3.4.3 :: Continuum Analytics, Inc.
 ```
 
@@ -131,10 +131,10 @@ In order to keep our POCS specific items isolated from anything the Pi itself mi
 
 ```
 # Go back to home directory
-> cd
+cd
 
 # Create environment
-> conda create -n pan-env scipy
+conda create -n panoptes-env scipy
 ```
 
 The command requires at least one package be specified and since we are using miniconda and on a Pi we don't want to pull in a lot of packages we don't need. We use `scipy` because we know we will need it. The rest of the required options are installed next.
@@ -142,8 +142,8 @@ The command requires at least one package be specified and since we are using mi
 First, we want to activate the new environment and use it by default on the Pi
 
 ```
-> echo 'source activate pan-env' >> $HOME/.profile
-> source $HOME/.profile
+echo 'source activate panoptes-env' >> $HOME/.profile
+source $HOME/.profile
 ```
 
 After you have done this, you will see `pan-env` in your shell. This is represented below as `(pan-env)>` but will most likely appear as `(pan-env)panoptes@camerapi:/home/panoptes $` where the `/home/panoptes` changes according to your current directory.
@@ -152,8 +152,8 @@ After you have done this, you will see `pan-env` in your shell. This is represen
 The list of modules that POCS requires to run properly is in `$POCS/requirements.txt`. To install these modules we will use the `pip` command, which we first want to upgrade:
 
 ```
-(pan-env)> pip install --upgrade pip
-(pan-env)> pip install -r $POCS/requirements.txt
+pip install --upgrade pip
+pip install -r $POCS/requirements.txt
 ```
 
 This last command can take up to an hour to complete so is a good time to take a break.
