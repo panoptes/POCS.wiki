@@ -115,7 +115,7 @@ After this has finished you need to make your Pi aware of anaconda:
 # Add to path
 echo 'export PATH="$HOME/miniconda3/bin:$PATH"' >> $HOME/.profile
 
-# Re-read bashrc file
+# Re-read profile file
 source $HOME/.profile
 
 # Verify python - exact version might differ
