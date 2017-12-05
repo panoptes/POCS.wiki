@@ -17,12 +17,13 @@ For security reasons we want to have a user other than the built-in user for the
 > NOTE: The rest of this page assumes you are using `panoptes` as the user name.
 
 ```
-> sudo adduser panoptes
+sudo adduser panoptes
 # Answer the questions. Full name can be anything and the other
 # fields can be blank. Choose an appropriate password
 
 # Make the new user a power user
-> sudo adduser panoptes sudo
+sudo adduser panoptes sudo
+sudo adduser panoptes dialout
 ```
 
 After creating the user, logout of the `pi` user and log in as the new user. We will then change a few configuration items in `Menu -> Preferences -> Raspberry Pi Configuration`. 
@@ -42,16 +43,28 @@ No proceed to follow steps 3 and 4 in this [guide on Pi security](http://kamilsl
 
 Setup the folders that POCS is expecting to find along with the different environment variables used by the software to find these folders.
 
-```
-> echo 'PANDIR="/var/panoptes"; export PANDIR' >> $HOME/.profile
-> echo 'POCS="$PANDIR/POCS"; export POCS' >> $HOME/.profile
-> source $HOME/.profile
+Add the following to your `$HOME/.profile`:
 
-> sudo chown -R 777 $PANDIR
-> sudo chown -R panoptes:panoptes $PANDIR
-> mkdir -p ${PANDIR}/logs
-> mkdir -p ${PANDIR}/images
-> mkdir -p ${PANDIR}/temp
+```
+export PANDIR=/var/panoptes   # Main Dir
+export PANLOG=${PANDIR}/logs  # Log files
+export POCS=${PANDIR}/POCS    # Observatory Control
+export PAWS=${PANDIR}/PAWS    # Web Interface
+export PIAA=${PANDIR}/PIAA    # Image Analysis
+export PANUSER=panoptes       # PANOPTES linux user
+```
+
+After saving the file, continue with the following steps:
+
+```
+# Use the new variables in this session
+source $HOME/.profile
+
+sudo chown -R 777 $PANDIR
+sudo chown -R panoptes:panoptes $PANDIR
+mkdir -p ${PANDIR}/logs
+mkdir -p ${PANDIR}/images
+mkdir -p ${PANDIR}/tmp
 ```
 
 ### Download POCS
