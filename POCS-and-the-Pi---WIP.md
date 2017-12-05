@@ -106,7 +106,7 @@ wget http://repo.continuum.io/miniconda/Miniconda3-latest-Linux-armv7l.sh
 sudo md5sum Miniconda3-latest-Linux-armv7l.sh
 
 # -b agrees to license by default; -p sets installation directory
-sudo /bin/bash Miniconda3-latest-Linux-armv7l.sh -b -p /home/pi/miniconda3
+sudo /bin/bash Miniconda3-latest-Linux-armv7l.sh -b -p $HOME/miniconda3
 ```
 
 After this has finished you need to make your Pi aware of anaconda:
@@ -116,7 +116,7 @@ After this has finished you need to make your Pi aware of anaconda:
 echo 'export PATH="$HOME/miniconda3/bin:$PATH"' >> $HOME/.profile
 
 # Re-read bashrc file
-source $HOME/.bashrc
+source $HOME/.profile
 
 # Verify python - exact version might differ
 python -V
