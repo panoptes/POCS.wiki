@@ -175,7 +175,7 @@ conda config --add channels rpi
 Now we want to install some packages. Note that this might pull in some other packages as well so you will see a prompt asking you to confirm the install. Type `Y` to confirm when asked.
 
 ```
-conda install -c rpi scipy numpy matplotlib scikit-image astropy pytest pyserial pyzmq
+conda install -c rpi scipy numpy matplotlib scikit-image astropy pytest pyserial pyzmq jupyter_console
 ```
 
 ### Install Python Modules
