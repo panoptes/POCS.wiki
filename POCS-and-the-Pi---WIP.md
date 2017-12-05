@@ -134,7 +134,7 @@ In order to keep our POCS specific items isolated from anything the Pi itself mi
 cd
 
 # Create environment
-conda create -n panoptes-env scipy
+conda create -n panoptes-env python=3
 ```
 
 The command requires at least one package be specified and since we are using miniconda and on a Pi we don't want to pull in a lot of packages we don't need. We use `scipy` because we know we will need it. The rest of the required options are installed next.
