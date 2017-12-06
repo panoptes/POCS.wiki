@@ -76,12 +76,12 @@ We want the Pis to be able to refer to each other by an easy to remember name ra
 
 **`pi-comp-box`**
 ```
-echo "pi-cam-box 192.168.1.5" | sudo tee -a /etc/hosts
+echo "192.168.1.5 pi-cam-box " | sudo tee -a /etc/hosts
 ```
 
 **`pi-cam-box`**
 ```
-echo "pi-comp-box 192.168.1.4" | sudo tee -a /etc/hosts
+echo "192.168.1.4 pi-comp-box " | sudo tee -a /etc/hosts
 ```
 
 
