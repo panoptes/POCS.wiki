@@ -71,6 +71,7 @@ sudo chown -R 777 $PANDIR
 sudo chown -R panoptes:panoptes $PANDIR
 mkdir -p ${PANDIR}/logs
 mkdir -p ${PANDIR}/images
+mkdir -p ${PANDIR}/astrometry/data
 mkdir -p ${PANDIR}/tmp
 ```
 
@@ -86,6 +87,12 @@ Once the above has finished, install the dependencies:
 
 ```
 sudo apt install astrometry.net
+```
+
+We also want to configure astrometry.net to look for data in a certain location. We will download the data later on but you can add the directory now:
+
+```
+echo "add_path ${PANDIR}/astrometry/data" | sudo tee -a /etc/astrometry.cfg
 ```
 
 ### Download POCS
