@@ -72,4 +72,17 @@ iface wlan0 inet static
 
 ### Edit hosts file
 
+We want the Pis to be able to refer to each other by an easy to remember name rather than the IP address we assigned in the previous step. To do this we add a `hosts` entry on each box that refers to the other box.
+
+**`pi-comp-box`**
+```
+echo "pi-cam-box 192.168.1.5" | sudo tee -a /etc/hosts
+```
+
+**`pi-cam-box`**
+```
+echo "pi-comp-box 192.168.1.4" | sudo tee -a /etc/hosts
+```
+
+
 ### Setup ssh key access
