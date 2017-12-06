@@ -29,8 +29,8 @@ sudo adduser panoptes
 # Make the new user a power user
 sudo adduser panoptes sudo
 
-# Allow access to the USB devices
-sudo adduser panoptes dialout
+# Add the user to various groups to get permissions
+sudo usermod -a -G dialout,plugdev,users,input,spi,i2c,gpio panoptes
 ```
 
 After creating the user, logout of the `pi` user and log in as the new user. We will then change a few configuration items in `Menu -> Preferences -> Raspberry Pi Configuration`. 
