@@ -86,13 +86,7 @@ sudo apt update && sudo apt full-upgrade
 Once the above has finished, install the dependencies:
 
 ```
-sudo apt install astrometry.net
-```
-
-We also want to configure astrometry.net to look for data in a certain location. We will download the data later on but you can add the directory now:
-
-```
-echo "add_path ${PANDIR}/astrometry/data" | sudo tee -a /etc/astrometry.cfg
+sudo apt install libcairo2-dev
 ```
 
 ### Download POCS
