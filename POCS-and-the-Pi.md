@@ -85,7 +85,7 @@ sudo apt update && sudo apt full-upgrade
 Once the above has finished, install the dependencies:
 
 ```
-sudo apt install libfreetype6-dev
+sudo apt install astrometry.net
 ```
 
 ### Download POCS
@@ -139,8 +139,6 @@ python -V
 Python 3.6.1
 ```
 
-#### Misc software
-
 ### Create Environment
 
 In order to keep our POCS specific items isolated from anything the Pi itself might need, we create a separate environment for all of our PANOPTES items:
@@ -190,4 +188,11 @@ Note that you might get a failure on `pygraphviz` for this command. This module 
 
 This last command can take up to an hour to complete so is a good time to take a break.
 
-### 
+### Install POCS
+
+We have already downloaded the POCS folder and now that all dependencies are installed we want to install the POCS module itself:
+
+```
+cd $POCS
+python setup.py install
+```
