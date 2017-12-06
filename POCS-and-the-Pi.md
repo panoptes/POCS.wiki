@@ -36,7 +36,7 @@ sudo usermod -a -G dialout,plugdev,users,input,spi,i2c,gpio panoptes
 After creating the user, logout of the `pi` user and log in as the new user. We will then change a few configuration items in `Menu -> Preferences -> Raspberry Pi Configuration`. 
 
 1. Make sure to change the default password for the `pi` user. (_Note that in future versions we will work to delete the `pi` user altogether, but this can be complicated_).
-2. Change the Hostname to something descriptive, e.g. `cameraboxpi` or `computerboxpi` depending. 
+2. Change the Hostname to either `pi-comp-box` or `pi-cam-box` depending on which Pi you are setting up.
 3. Make sure the Boot option is set at "To Desktop" (this can be switched once setup is done to use less resources). 
 4. Make sure the Auto Login option is checked for the current user. 
 
