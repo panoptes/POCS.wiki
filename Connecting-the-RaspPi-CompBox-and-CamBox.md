@@ -84,5 +84,24 @@ echo "192.168.1.5 pi-cam-box " | sudo tee -a /etc/hosts
 echo "192.168.1.4 pi-comp-box " | sudo tee -a /etc/hosts
 ```
 
-
 ### Setup ssh key access
+
+We want to be able to log into the `pi-cam-box` from `pi-comp-box` without bothering with passwords. To do this we will generate an SSH key on `pi-comp-box` and copy that to `pi-cam-box`. Generating the key will prompt you for a passphrase, which you should leave blank (by pressing `Enter`).
+
+**`pi-comp-box`**
+```
+# Generate SSH key
+ssh-keygen
+
+# Copy to pi-cam-box - you will be asked to enter password
+ssh-copy-id pi-cam-box
+```
+
+After you have copied the key you should test the ssh connection:
+
+**`pi-comp-box`**
+```
+ssh pi-cam-box
+```
+
+This should log you in and you will see your shell change to reflect that you are now logged on to the camera Pi box. You can type `exit` to leave and go back to the computer Pi box.
