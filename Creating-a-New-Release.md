@@ -5,7 +5,7 @@ POCS follows a [branching scheme](http://nvie.com/posts/a-successful-git-branchi
 From the `develop` branch, create a new branch with a name that reflects the new version number. For a version `v0.5.1` release:
 
 ```
-(panoptes-env) $ git checkout -b release-0.5.1 develop
+(panoptes-env) $ git checkout -b release-0.5.1 upstream/develop
 ```
 
 ### Step Two: Update metadata for release
