@@ -30,4 +30,4 @@ Please see the main PANOPTES website: http://projectpanoptes.org/
 
 * How does POCS know what to do next? Via the [POCS State Machine](https://github.com/panoptes/POCS/wiki/State-Machine)!
 * But how does POCS know which target to look at? The [scheduler](https://github.com/panoptes/POCS/wiki/Scheduler-Outline).
-* Confused about RA/Dec and how POCS knows where to look? [PANOPTES Coordinates Standard](https://github.com/panoptes/POCS/wiki/PANOPTES-Coordinates-Standard).
+* Confused about RA/Dec and how POCS knows where to look? [Coordinates Standard](https://github.com/panoptes/POCS/wiki/Coordinates-Standard).
