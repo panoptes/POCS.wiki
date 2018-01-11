@@ -22,7 +22,7 @@ Please see the main PANOPTES website: http://projectpanoptes.org/
 ### Development
 
 * Want to help with some coding? [Coding in PANOPTES](https://github.com/panoptes/POCS/wiki/Coding-in-PANOPTES).
-* Exciting new feature? Fixing a bug? Learn about the [PANOPTES Feature Development Process](https://github.com/panoptes/POCS/wiki/PANOPTES-Feature-Development-Process).
+* Exciting new feature? Fixing a bug? Learn about the [PANOPTES Feature Development Process](https://github.com/panoptes/POCS/wiki/Feature-Development-Process).
 * Your new feature is definitely going to need a test. See how to [Write Tests for POCS](https://github.com/panoptes/POCS/wiki/Writing-Tests-for-POCS).
 * A bunch of new features? Time for a bigger and better version of POCS? [Creating a New Release](https://github.com/panoptes/POCS/wiki/Creating-a-New-Release).
 
