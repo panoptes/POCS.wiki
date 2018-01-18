@@ -17,4 +17,4 @@ The GSoC instructions say we should have (single) page with:
 * A list of potential mentors.
 * It must NOT be a link to your bug tracker.
 
-Thankfully we have a great start in [this doc](https://docs.google.com/document/d/1ONV0zLYryhCspARfGDAtUY14Op781ZeITogpUxhayNA/edit) thanks to Wilfred.
+Thankfully we have a great start in [this doc](https://docs.google.com/document/d/1ZWAWchWP227j6rSsqUwShY-laErnldK-MMQ5KaC_6iI/edit) thanks to Wilfred.
