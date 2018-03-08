@@ -11,7 +11,7 @@ POCS includes support for SBIG cameras from [Diffraction Limited](http://diffrac
 ### Linux (including Raspberry Pi)
 
 1. Download the Linux Dev Kit. At the time of writing this is only available via the [SBIG ftp site](ftp://ftp.sbig.com/), at ftp://ftp.sbig.com/pub/devsw/LinuxDevKit.tar.gz
-1. Unpack the compressed archive to a convenient location, e.g. `tar -xvzf ~/Downloads/LinuxDevKit.tar.gz ~/Build/`
+1. Extract the compressed archive to a convenient location, e.g. `tar xvzf ~/Downloads/LinuxDevKit.tar.gz ~/Build/`
 1. Find the driver library for your system. These are distributed as compiled shared (dynamically linked) library files (`.so`). 
     * For x86_64 use `LinuxDevKit/x86/c/lib64/libsbigudrv.so`
     * For 32 bit x86 use `LinuxDevKit/x86/c/lib32/libsbigudrv.so`
@@ -29,11 +29,22 @@ POCS includes support for SBIG cameras from [Diffraction Limited](http://diffrac
 
 ## Finger Lake Instruments
 
+POCS includes support for cameras from [Finger Lake Instruments](http://www.flicamera.com/) (FLI). Some modification/configuration of the vendor supplied drivers is required first.
+
 ### Linux
+
+Installation on Linux requires installing a kernel module and building a shared library from the SDK.
 
 #### Kernel module
 
-#### Shared library
+1. Download the latest Linux kernel module from the [FLI Software page](http://www.flicamera.com/software/index.html), in the 'Development' column on the right. At the time of writing this was version 1.3.2, at http://www.flicamera.com/downloads/sdk/fliusb-1.3.2.tgz
+2. Extract the compressed archive to a convenient location, e.g. `tar xvzf ~/Downloads/fliusb-1.3.2.tgz ~/Build/`
+3. Change to the directory where you extracted the kernel module source, e.g. `cd ~/Build/fliusb-1.3.2`
+4. Build the kernel module using `make`. The directory should now contain a `fliusb.ko` file.
+5. Copy the kernel module into the running kernel's module directories, e.g. `sudo cp fliusb.ko /lib/modules/`uname -r`/kernel/drivers/usb/misc/`
+
+
+#### SDK
 
 ### Mac OS X
 
