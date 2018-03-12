@@ -100,4 +100,4 @@ Installation on OS X requires building a shared library from the SDK.
 
 #### SDK
 
-At the time of writing we have been unable to successfully build a shared (dynamically linked) library from the the current version of the SKD (1.104).
+At the time of writing we have been unable to successfully build a shared (dynamically linked) library from the the current version of the SDK (1.104).
