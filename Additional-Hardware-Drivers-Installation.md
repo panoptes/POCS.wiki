@@ -1,6 +1,6 @@
 # Introduction
 
-The standard POCS installation instructions assume you be using the standard PANOPTES hardware, i.e. DSLR cameras controlled via the `gphoto2` library. POCS does include support for a range of other hardware, however some require the installation of additional drivers. This page provides instructions on how to do this.
+The standard POCS installation instructions assume you will be using the standard PANOPTES hardware, i.e. DSLR cameras controlled via the `gphoto2` library. POCS does include support for a range of other hardware, however some require the installation of additional drivers. This page provides instructions on how to do this.
 
 # Cameras
 
