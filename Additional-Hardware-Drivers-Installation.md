@@ -43,7 +43,7 @@ The FLI kernel module is distributed as source code. The installation process is
 1. Extract the compressed archive to a convenient location, e.g. `tar xvzf ~/Downloads/fliusb-1.3.2.tgz ~/Build/`
 1. Change to the directory where you extracted the kernel module source, e.g. `cd ~/Build/fliusb-1.3.2`
 1. Build the kernel module using `make`. The directory should now contain a `fliusb.ko` file.
-1. Copy the kernel module into the running kernel's module directories, e.g. `sudo cp fliusb.ko /lib/modules/`uname -r`/kernel/drivers/usb/misc/`
+1. Copy the kernel module into the running kernel's module directories, e.g. ``sudo cp fliusb.ko /lib/modules/`uname -r`/kernel/drivers/usb/misc/`` (note the backticks `` ` ``)
 1. Run `sudo depmod` to register the module with the kernel. 
 1. Check that the kernel module has been successfully installed & registered with `modinfo fliusb`.  This should produce output similar to this:
     ```filename:       /lib/modules/4.9.59-v7+/kernel/drivers/usb/misc/fliusb.ko
