@@ -67,6 +67,7 @@ After saving the file, continue with the following steps:
 # Use the new variables in this session
 source $HOME/.profile
 
+sudo mkdir $PANDIR
 sudo chown -R 777 $PANDIR
 sudo chown -R panoptes:panoptes $PANDIR
 mkdir -p ${PANDIR}/logs
