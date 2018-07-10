@@ -30,7 +30,7 @@ sudo adduser panoptes
 sudo adduser panoptes sudo
 
 # Add the user to various groups to get permissions
-sudo usermod -a -G dialout,plugdev,users,input,spi,i2c,gpio panoptes
+sudo usermod -a -G dialout,plugdev,netdev,users,input,spi,i2c,gpio panoptes
 ```
 
 After creating the user, logout of the `pi` user and log in as the new user. We will then change a few configuration items in `Menu -> Preferences -> Raspberry Pi Configuration`. 
