@@ -64,7 +64,7 @@ The FLI kernel module is distributed as source code. The installation process is
     parm:           buffersize:USB bulk transfer buffer size (uint)
     parm:           timeout:USB bulk transfer timeout (msec) (uint)
     ```
-When the Linux kernel is updated then you should repeat steps 3-7 (though it would probably be sufficient to repeat just step 5).
+When the Linux kernel is updated then you should repeat steps 4-8 (though it would probably be sufficient to repeat just step 6).
 
 When you connect an FLI camera to the computer the `fliusb` module should be automatically loaded, and it will create a device node for the camera of the form `/dev/fliusbX`, i.e. `dev/fliusb0`, `/dev/fliusb1`, etc.
 
