@@ -31,7 +31,7 @@ POCS includes support for SBIG cameras from [Diffraction Limited](http://diffrac
 
 POCS includes support for cameras from [Finger Lake Instruments](http://www.flicamera.com/) (FLI). Some modification/configuration of the vendor supplied drivers is required first.
 
-### Linux
+### Linux (including Raspberry Pi)
 
 Installation on Linux requires installing a kernel module and building a shared library from the SDK.
 
@@ -41,6 +41,7 @@ Installation on Linux requires installing a kernel module and building a shared 
 
 The FLI kernel module is distributed as source code. The installation process is standard but manual.
 
+1. Make sure you have the Linux kernel headers installed. On most distributions this will be a package called `linux-headers` or similar, for **Raspberry Pi** make sure to install `raspberrypi-kernel-headers` instead, i.e. `sudo apt-get install raspberrypi-kernel-headers`.
 1. Download the latest Linux kernel module from the [FLI Software page](http://www.flicamera.com/software/index.html), in the 'Development' column on the right. At the time of writing this was version 1.3.2, at http://www.flicamera.com/downloads/sdk/fliusb-1.3.2.tgz
 1. Extract the compressed archive to a convenient location, e.g. `tar xvzf ~/Downloads/fliusb-1.3.2.tgz ~/Build/`
 1. Change to the directory where you extracted the kernel module source, e.g. `cd ~/Build/fliusb-1.3.2`
