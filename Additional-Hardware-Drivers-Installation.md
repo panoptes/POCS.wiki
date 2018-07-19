@@ -80,7 +80,7 @@ Alternatively to grant access only to users in the `plugdev` group change the `M
 The FLI software development kit contains a driver library, distributed as C source code. The included `Makefile` is configured to build only a statically linked library (`libfli.a`) but POCS needs a shared (dynamically linked) library (`libfli.so`), which requires some modifications to the `Makefile`.
 
 1. Download the latest SDK from the [FLI Software page](http://www.flicamera.com/software/index.html), in the 'Development' column on the right. At the time of writing this was version 1.104, at http://www.flicamera.com/downloads/sdk/libfli-1.104.zip
-1. Extract the compressed archive to a convenient location, e.g. `tar xvzf ~/Downloads/libfli-1.104.tgz ~/Build/`
+1. Extract the compressed archive to a convenient location, e.g. `unzip ~/Downloads/libfli-1.104.tgz ~/Build/`
 1. Change to the directory where you extracted the kernel module source, e.g. `cd ~/Build/libfli-1.104`
 1. Edit the `Makefile` as follows:
      1. Add `-fPIC` to the `CFLAGS` (line 20), i.e. change `CFLAGS = -Wall -O2 -g $(patsubst %, -I%, $(INC))` to 
