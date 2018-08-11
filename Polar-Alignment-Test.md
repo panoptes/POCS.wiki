@@ -22,16 +22,13 @@ This procedure also relies on the ability to plate-solve the polar image that is
 
 > :warning: It is assumed you are keeping a close eye on the unit during this entire procedure. If at any time it looks like the mount or camera box might collide with the pier you should immediately turn off the mount power and resolve the issue.
 
+
 Given a PANOPTES unit running PAWS and POCS shells, do the following:
 
 1. Open a page on PAWS (port 8888, e.g. http://localhost:8888 if logged into the NUC directly).
 2. Setup the unit by running `setup_pocs` in the pocs_shell.
-3. Type `web_listen` so that POCS listens for messages from PAWS, thus enabling PAWS to take actions. This will also make some action buttons appear at the bottom of PAWS:
-
-![](https://github.com/panoptes/panoptes.github.io/blob/master/images/drift_align/paws-buttons.png)
-
-4. Click the "Unpark" button, which should move the mount to the home position (i.e. facing towards Polaris).
-5. Click the "Polar Align" button. 
+3. Type `unpark` to unpark the mount. You will get a warning if you forget this step. Note that the mount will not yet move.
+4. Type `polar_alignment_test` to begin the testing procedure.
 
 This will run through one test, which performs the following (see images below):
 
@@ -79,3 +76,19 @@ Each image represents one iteration of the testing procedure.
 </p>
 
 > If the altitude is close the red arrow will no longer display. Here we show an aligned altitude but note the displacement on the azimuth.
+
+
+## Web Method
+
+> :warning: The PAWS interface can be quirky at times and requires following the exact steps below. If at any step things become unresponsive (e.g. the buttons on PAWS), the whole thing has to be restarted.  If you have `ssh` access the above method via `pocs_shell` is preferred.
+
+Given a PANOPTES unit running PAWS and POCS shells, do the following:
+
+1. Open a page on PAWS (port 8888, e.g. http://localhost:8888 if logged into the NUC directly).
+2. Setup the unit by running `setup_pocs` in the pocs_shell.
+3. Type `web_listen` so that POCS listens for messages from PAWS, thus enabling PAWS to take actions. This will also make some action buttons appear at the bottom of PAWS:
+
+![](https://github.com/panoptes/panoptes.github.io/blob/master/images/drift_align/paws-buttons.png)
+
+4. Click the "Unpark" button, which should move the mount to the home position (i.e. facing towards Polaris).
+5. Click the "Polar Align" button. 
