@@ -39,9 +39,11 @@ This will run through one test, which performs the following (see images below):
 
 The image pointed at the pole will be plate-solved in order to determine the XY pixel coordinates of the celestial pole. 
 
-The images from the RA axis rotation, which will feature a prominent star-arc, will be overlayed with the image from the celestial pole. The XY pixel offset between the two images will show the displacement in altitude along with a red arrow that indicates the direction the altitude should be adjusted.
+The images from the RA axis rotation, which will feature a prominent star-arc*, will be overlayed with the image from the celestial pole. The XY pixel offset between the two images will show the displacement in altitude along with a red arrow that indicates the direction the altitude should be adjusted.
 
-After adjustment the procedure can be immediately repeated by pressing the "Polar Align" button again.  When the entire procedure is complete, press the "Park" button to park the mount.  In `pocs_shell` type `Ctrl-c` to exit the `web_listen` command. (Note that cancelling will send the mount to park if the Park button wasn't pressed but pressing the button should be the default).
+After adjustment the procedure can be immediately repeated by typing `polar_alignment_test` again.  When the entire procedure is complete, `park` the unit.  
+
+_*Note: For units with really bright sky background, the software can sometimes have a hard time determining the shape of the arc. There is not currently a solution for this._
 
 #### Example Images
 
