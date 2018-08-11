@@ -25,7 +25,7 @@ This procedure also relies on the ability to plate-solve the polar image that is
 
 Given a PANOPTES unit running PAWS and POCS shells, do the following:
 
-1. Open a page on PAWS (port 8888, e.g. http://localhost:8888 if logged into the NUC directly).
+1. Open a page on PAWS (port 8888, e.g. http://localhost:8888 if logged into the NUC directly). You will only use this to monitor the images being taken.
 2. Setup the unit by running `setup_pocs` in the pocs_shell.
 3. Type `unpark` to unpark the mount. You will get a warning if you forget this step. Note that the mount will not yet move.
 4. Type `polar_alignment_test` to begin the testing procedure.
