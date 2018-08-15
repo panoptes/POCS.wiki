@@ -14,9 +14,22 @@ The procedure below will move the mount from one extreme position to the other b
 This procedure also relies on the ability to plate-solve the polar image that is taken. You can test this ability by running the following test from the command line:
 
 ```bash
-> cd $POCS
-> pytest -xv pocs/tests/test_images.py
+cd $POCS
+
+pytest -xv pocs/tests/test_images.py
 ```
+
+#### PAWS
+
+[PAWS](https://github.com/panoptes/PAWS) is a web server that runs on the NUC and shows the status of the running unit. For the Polar Alignment procedure we only use PAWS to view the final images that are produced. To start PAWS running before you begin the polar alignment:
+
+```bash
+cd $PAWS
+
+python app.py
+```
+
+The $PAWS variable should already be set on your unit, but the default location is `/var/panoptes/PAWS`. It's not critical for the polar alignment to have $PAWS set, so it is okay to `cd /var/panoptes/PAWS` if you have used the default install locations.
 
 ## Procedure
 
