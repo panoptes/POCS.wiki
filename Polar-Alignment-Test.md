@@ -2,6 +2,12 @@
 
 This procedure will do a comparison of the rotation axis of two separate images. For the first image the camera is held fixed while pointing its alignment toward the celestial pole (no RA or Dec movement) and image is taken that is then plate-solved to give us the position of Polaris. In the second image the Declination axis is fixed and the mount is rotated on the RA axis from east-to-west (and back). The center of rotation from the first image (in XY pixel coordinates) can be compared to the center of rotation from the second image (i.e. Polaris), giving an altitude offset between the two images. Additionally, the shape of the arc that is generated from the stars will tell you about the azimuthal alignment. See below for details.
 
+#### Definitions
+
+*POCS* (PANOPTES Observatory Control System): This is the main software that controls a PANOPTES unit. The default way of using POCS is via the `pocs_shell`, which is shown below.
+
+*PAWS* (PANOPTES Administrative Web Site): A web page that runs on the PANOPTES unit that shows the status of the unit, including recent pictures. For the Polar Alignment you will be using PAWS for checking the images that are generated. 
+
 ## Prerequisites
 
 #### Mount movement
