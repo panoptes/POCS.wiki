@@ -4,9 +4,9 @@ This procedure will do a comparison of the rotation axis of two separate images.
 
 #### Definitions
 
-*POCS* (PANOPTES Observatory Control System): This is the main software that controls a PANOPTES unit. The default way of using POCS is via the `pocs_shell`, which is shown below.
+**POCS** (PANOPTES Observatory Control System): This is the main software that controls a PANOPTES unit. The default way of using POCS is via the `pocs_shell`, which is shown below.
 
-*PAWS* (PANOPTES Administrative Web Site): A web page that runs on the PANOPTES unit that shows the status of the unit, including recent pictures. For the Polar Alignment you will be using PAWS for checking the images that are generated. 
+**PAWS** (PANOPTES Administrative Web Site): A web page that runs on the PANOPTES unit that shows the status of the unit, including recent pictures. For the Polar Alignment you will be using PAWS for checking the images that are generated. 
 
 ## Prerequisites
 
