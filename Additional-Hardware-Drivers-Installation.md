@@ -33,7 +33,7 @@ POCS includes support for cameras from [Finger Lake Instruments](http://www.flic
 
 ### Linux (including Raspberry Pi)
 
-Installation on Linux requires installing a kernel module and building a shared library from the SDK.
+Installating the currently releases version on Linux requires installing a kernel module and building a shared library from the SDK.
 
 **NOTE: Changes to the Linux kernel timer API in version 4.15 mean that the FLI kernel module is not compatible with Linux kernels from 4.15 onwards**
 
@@ -80,7 +80,7 @@ Alternatively to grant access only to users in the `plugdev` group change the `M
 The FLI software development kit contains a driver library, distributed as C source code. The included `Makefile` is configured to build only a statically linked library (`libfli.a`) but POCS needs a shared (dynamically linked) library (`libfli.so`), which requires some modifications to the `Makefile`.
 
 1. Download the latest SDK from the [FLI Software page](http://www.flicamera.com/software/index.html), in the 'Development' column on the right. At the time of writing this was version 1.104, at http://www.flicamera.com/downloads/sdk/libfli-1.104.zip
-1. Extract the compressed archive to a convenient location, e.g. `unzip ~/Downloads/libfli-1.104.tgz ~/Build/`
+1. Extract the compressed archive to a convenient location, e.g. `unzip ~/Downloads/libfli-1.104.zip ~/Build/`
 1. Change to the directory where you extracted the kernel module source, e.g. `cd ~/Build/libfli-1.104`
 1. Edit the `Makefile` as follows:
      1. Add `-fPIC` to the `CFLAGS` (line 20), i.e. change `CFLAGS = -Wall -O2 -g $(patsubst %, -I%, $(INC))` to 
@@ -96,7 +96,6 @@ The FLI software development kit contains a driver library, distributed as C sou
 1. Build the shared library with `make libfli.so`.
 1. Either copy the `libfli.so` file to `/usr/local/lib/` or make a symbolic link, e.g. `sudo ln -s libfli.so /usr/local/lib/`.
 
-
 ### Mac OS X
 
 Installation on OS X requires building a shared library from the SDK.
@@ -104,3 +103,27 @@ Installation on OS X requires building a shared library from the SDK.
 #### SDK
 
 At the time of writing we have been unable to successfully build a shared (dynamically linked) library from the the current version of the SDK (1.104).
+
+### Alternative: pre-release FLI SDK
+
+FLI have an as yet unreleased (at the time of writing) version of the FLI SDK that uses `libusb` instead of the custom kernel module. This avoids the problem of incompatibility of the `fliusb` kernel module with recent Linux kernel versions and also works on Mac OS X.
+
+### Linux SDK
+
+The pre-release FLI software development kit contains a driver library, distributed as C source code. The included `Makefile` is still only configured to build a statically linked library (`libfli.a`) but POCS needs a shared (dynamically linked) library (`libfli.so`), which requires some modifications to the `Makefile`.
+
+1. Ensure that `libusb-1.0` and the corresponding development files are installed, e.g. for Ubuntu/Raspbian/etc. `sudo apt install libusb-1.0.0 libusb-1.0.0-dev`
+1. Download the latest pre-release SDK. At the time of writing this was only available by email from FLI.
+1. Extract the compressed archive to a convenient location, e.g. `unzip ~/Downloads/libfli-1.999.1-180223.zip ~/Build/`
+1. Change to the directory where you extracted the kernel module source, e.g. `cd ~/Build/libfli-1.104`
+1. Edit the `Makefile` as follows:
+     1. Add a target for the shared library by adding these two lines at line 73 (between the `libfli` and `doc` 
+     targets):
+          ```
+          libfli.so: libfli.o $(ALLOBJ)
+               $(CC) -o $@ $^ $(CFLAGS) -lm -nostartfiles -shared
+          ```
+     1. Add `libfli.so` to the `clean` target, i.e. change line 93 from `rm -f $(ALLOBJ) libfli.o libfli.a` to `rm -f $(ALLOBJ) libfli.o libfli.a libfli.so`
+1. Build the object files and statically linked library with `make`.
+1. Build the shared library with `make libfli.so`.
+1. Either copy the `libfli.so` file to `/usr/local/lib/` or make a symbolic link, e.g. `sudo ln -s libfli.so /usr/local/lib/`.
