@@ -121,7 +121,7 @@ The pre-release FLI software development kit contains a driver library, distribu
      targets):
           ```
           libfli.so: libfli.o $(ALLOBJ)
-               $(CC) -o $@ $^ $(CFLAGS) -lm -nostartfiles -shared
+               $(CC) -o $@ $^ $(CFLAGS) -lm -nostartfiles -shared -l usb-1.0
           ```
      1. Add `libfli.so` to the `clean` target, i.e. change line 93 from `rm -f $(ALLOBJ) libfli.o libfli.a` to `rm -f $(ALLOBJ) libfli.o libfli.a libfli.so`
 1. Build the object files and statically linked library with `make`.
