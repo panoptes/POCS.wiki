@@ -35,7 +35,7 @@ POCS includes support for cameras from [Finger Lake Instruments](http://www.flic
 
 Installating the currently releases version on Linux requires installing a kernel module and building a shared library from the SDK.
 
-**NOTE: Changes to the Linux kernel timer API in version 4.15 mean that the FLI kernel module is not compatible with Linux kernels from 4.15 onwards**
+**NOTE: Changes to the Linux kernel timer API in version 4.15 mean that the FLI kernel module is not compatible with Linux kernels from 4.15 onwards. For Linux systems with recent kernels see the alternative, libusb based FLI SDK at the bottom of this page.**
 
 #### Kernel module
 
