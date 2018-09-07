@@ -108,7 +108,7 @@ At the time of writing we have been unable to successfully build a shared (dynam
 
 FLI have an as yet unreleased (at the time of writing) version of the FLI SDK that uses `libusb` instead of the custom kernel module. This avoids the problem of incompatibility of the `fliusb` kernel module with recent Linux kernel versions and also works on Mac OS X.
 
-### Linux SDK
+#### Linux SDK
 
 The pre-release FLI software development kit contains a driver library, distributed as C source code. The included `Makefile` is still only configured to build a statically linked library (`libfli.a`) but POCS needs a shared (dynamically linked) library (`libfli.so`), which requires some modifications to the `Makefile`.
 
