@@ -48,6 +48,8 @@ By feature we mean a new capability, test, bug fix, or documentation update. Ide
 
 For any feature you work on there should be a corresponding [Issue](https://github.com/panoptes/POCS/issues). If one doesn't exist you should create one.
 
+Please also read and adhere to the suggestons in the article [In-Praise-of-Small-Pull-Requests](https://github.com/panoptes/POCS/wiki/In-Praise-of-Small-Pull-Requests-(PRs)).
+
 ## Create feature development branch
 
 For each feature, you'll want to start with the latest commit (change) on the the develop branch in the upstream repo, so make sure you have that in your repo:
