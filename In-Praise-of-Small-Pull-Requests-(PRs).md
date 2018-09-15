@@ -22,3 +22,5 @@ It is annoying after you've labored hard on a feature or fix to find that it doe
 We can help each other by writing focused changes, that accomplish one, clear goal (e.g. fix a specific bug, add a single feature that can't reasonably be broken into sub-features). And as reviewers, we can help by reviewing promptly, making suggestions rather than demands, and approving if the change is positive (e.g. fixes a bug without introducing another). Feel free to suggest that names be improved, for example, but approve a good change, trusting that the author will make that change... until they demonstrate they can't be trusted to take the hint.
 
 For larger changes that will span multiple PRs, please make use of GitHub's task list feature, where an issue's text can include a list with checkboxes (as opposed to numbers or bullets). This allows you to document your plan of work, to get feedback on that plan, and to record your progress implementing the plan.
+
+See [here](https://hackernoon.com/the-art-of-pull-requests-6f0f099850f9) for more information.
