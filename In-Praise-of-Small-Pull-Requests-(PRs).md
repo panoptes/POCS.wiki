@@ -17,4 +17,6 @@ Before explaining why, here is a summary of what we'd like to be true:
 
 # Background
 
-It is annoying after you've labored hard on a feature or fix to find that it doesn't get reviewed for hours, days or weeks. On
+It is annoying after you've labored hard on a feature or fix to find that it doesn't get reviewed for hours, days or weeks. On the other hand, when you are a reviewer, it is daunting to find a PR to review with many files and hundreds or thousands of changed lines in it.
+
+We can help each other by writing focused changes, that accomplish one, clear goal (e.g. fix a specific bug, add a single feature that can't reasonably be broken into sub-features). And as reviewers, we can help by reviewing promptly, making suggestions rather than demands, and approving if the change is positive (e.g. fixes a bug without introducing another). Feel free to suggest that names be improved, for example, but approve a good change, trusting that the author will make that change... until they demonstrate they can't be trusted to take the hint.
