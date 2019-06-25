@@ -4,6 +4,28 @@ The standard POCS installation instructions assume you will be using the standar
 
 # Cameras
 
+## ZWO ASI
+
+POCS includes support for ZWO cameras. The vendor supplied drivers must be installed first.
+
+### Linux (including Raspberry Pi)
+
+1. Download the SDK for linux, available from the [Software and Drivers](https://astronomy-imaging-camera.com/software-drivers) page of their website. Go the the "For Developers" tab on the far right and select the Download link for the latest version. As of this writing the current version is v1.14.0425.
+2. Move the file to its own directory and extract the compressed archive, e.g.
+```
+mkdir ASIBuild
+cd ASIBuild
+mv ~/Downloads/ASI_linux_mac_SDK_V1.14.0425.tar.bz2 .
+tar xvzj ~/Downloads/ASI_linux_mac_SDK_V1.14.0425.tar.bz2
+```
+1. Find the driver library for your system. These are distributed as compiled shared (dynamically linked) library files (`.so`). From the `lib/README.txt`:
+    * ubuntu:x86, x64
+    * armv7: raspberry pi2
+    * armv8: arm 64bit
+1. Either copy the appropriate `libASICamera2.so` file to `/usr/local/lib/` or make a symbolic link, e.g. `sudo ln -s ~/ASIBuild/lib/x64/libASICamera2.so /usr/local/lib/`
+1. Change to the `lib/` directory and run `sudo install asi.rules /etc/udev/rules.d`.
+1. Disconnect and reconnect the camera and then run `cat /sys/module/usbcore/parameters/usbfs_memory_mb`. A correct result should show `200`.
+
 ## SBIG/Diffraction Limited
 
 POCS includes support for SBIG cameras from [Diffraction Limited](http://diffractionlimited.com/). The vendor supplied drivers must be installed first.
