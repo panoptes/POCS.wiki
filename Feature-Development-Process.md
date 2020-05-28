@@ -83,7 +83,7 @@ While you're developing your change, other changes may be merged into upstream/d
 * `# Now pull commits from upstream repo into your local repo.`
 * `git fetch upstream`
 * `# Apply your changes on top of the changes made to upstream/develop`
-* `git rebase upstream/develop`
+* `git merge upstream/develop`
 
 Good times to do this are when you have your code compiling and passing tests, and always immediately before you first publish (push) your feature branch to your origin repo, and from there to the upstream repo.
 
