@@ -13,7 +13,6 @@ PANUSER=panoptes
 PANDIR=/var/panoptes  # Main Dir
 PANLOG=$PANDIR/logs  # Log files
 POCS=$PANDIR/POCS  # Main Observatory Control
-PAWS=$PANDIR/PAWS  # Web Interface
 ```
 
 We will refer to these as `$POCS`, `$PANDIR`, etc. below.
