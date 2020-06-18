@@ -2,7 +2,7 @@ This document will present an overview of how to get started coding within Proje
 
 ## OS
 
-PANOPTES units are running Ubuntu 16.04. Most development could probably be done on any OS assuming Python and required modules are properly installed (see below). Plugging in devices for development is probably best done with a linux machine.
+PANOPTES units are running Ubuntu 16.04. Most development could probably be done on any OS assuming Python and required modules are properly installed (see [Install](https://github.com/panoptes/POCS#install)). Plugging in devices for development is probably best done with a linux machine.
 
 ## Environment Variables
 
@@ -93,7 +93,7 @@ To run the entire test suite:
 
 ```shell
 $ cd $POCS
-$ python setup.py test
+$ bin/panoptes-develop test
 ```
 
 ## Interactive Shell
