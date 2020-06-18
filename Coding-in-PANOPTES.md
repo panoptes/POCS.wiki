@@ -11,9 +11,9 @@ We recommend a newer python (3.8+) separate from whatever system python is alrea
 To ensure that Anaconda is running the latest python version, create a new `conda` environment:
 
 ```shell
-> conda create -n py3x python=3.8
-> echo "conda activate py3x" >> ~/.bashrc
-> source ~/.bashrc
+$ conda create -n py3x python=3.8
+$ echo "conda activate py3x" >> ~/.bashrc
+$ source ~/.bashrc
 ```
 
 ## Repositories
