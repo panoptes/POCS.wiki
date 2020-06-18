@@ -1,4 +1,4 @@
-This document will present an overview of how to get started coding within Project PANOPTES, from setup to `git commit`.
+This document will present an overview of how to get started coding within Project PANOPTES.
 
 ## OS
 
@@ -86,4 +86,4 @@ From here you will be in a running shell. To get started:
 >>> pocs = POCS(simulator=['weather', 'mount', 'cameras']) # or 'all'
 ```
 
-See the examples in `examples/notebooks` for more details on how to use the software interactively.
+See the examples in `panoptes-tutorials/pocs-operation` for more details on how to use the software interactively.
