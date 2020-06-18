@@ -20,7 +20,7 @@ We will refer to these as `$POCS`, `$PANDIR`, etc. below.
 
 ## Python
 
-We recommend a newer python (3.6+) separate from whatever system python is already installed. The simplest way to do this is with the [Anaconda Installer](https://www.anaconda.com/distribution/#download-section). 
+We recommend a newer python (3.8+) separate from whatever system python is already installed. The simplest way to do this is with the [Anaconda Installer](https://www.anaconda.com/distribution/#download-section). 
 ## Python Libraries
 
 Install the required libraries via the `requirements.txt` file:
