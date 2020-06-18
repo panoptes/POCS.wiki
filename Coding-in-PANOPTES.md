@@ -2,47 +2,23 @@ This document will present an overview of how to get started coding within Proje
 
 ## OS
 
-PANOPTES units are running Ubuntu 16.04. Most development could probably be done on any OS assuming Python and required modules are properly installed (see [Install](https://github.com/panoptes/POCS#install)). Plugging in devices for development is probably best done with a linux machine.
-
-## Environment Variables
-
-The following variables (with defaults shown) are expected to be defined in the environment (e.g. `$HOME/.bashrc` or `$HOME/.profile` if on Macs):
-
-```shell
-PANUSER=panoptes
-PANDIR=/var/panoptes  # Main Dir
-PANLOG=$PANDIR/logs  # Log files
-POCS=$PANDIR/POCS  # Main Observatory Control
-```
-
-We will refer to these as `$POCS`, `$PANDIR`, etc. below.
+PANOPTES units are running Ubuntu 16.04. Most development can be done on Mac or Linux assuming Python and the PANOPTES developer environment are properly installed (see [Install](https://github.com/panoptes/POCS#install)). Plugging in devices for development is probably best done with a Linux machine.
 
 ## Python
 
 We recommend a newer python (3.8+) separate from whatever system python is already installed. The simplest way to do this is with the [Anaconda Installer](https://www.anaconda.com/distribution/#download-section). 
-## Python Libraries
 
-Install the required libraries via the `requirements.txt` file:
+To ensure that Anaconda is running the latest python version:
 
 ```shell
-> cd $POCS
-> pip install -r requirements.txt
+> conda create -n py3x python=3.8
+> echo "conda activate py3x" >> ~/.bashrc
+> source ~/.bashrc
 ```
-
-## Additional Software
-
-_**TODO:** Install instructions_
-
-* git
-* mongodb
-* gphoto2 (for camera control; see [gphoto2-updater](https://github.com/gonzalo/gphoto2-updater))
-* astrometry.net (for plate solving)
-* dcraw (for fits)
-* exiftool (for pretty)
 
 ## Repositories
 
-[POCS](http://github.com/panoptes/POCS) (Observatory Control Software) and [PAWS](http://github.com/panoptes/PAWS) (Administrative Web Site) will be the primary repositories.
+[POCS](http://github.com/panoptes/POCS) (Observatory Control Software) and [panoptes-utils](http://github.com/panoptes/panoptes-utils) (Astronomical utilities) will be the primary repositories.
 
 ## Log Files
 Log files are stored in `$PANDIR/logs/`.  To watch the main log file:
@@ -95,13 +71,13 @@ $ cd $POCS
 $ bin/panoptes-develop test
 ```
 
-## Interactive Shell
+## Launching the Jupyter Environment
 While doing development, it is often easiest to use the object interactively. [Jupyter](http://jupyter.org/) is an interactive python shell that offers some nifty features.
 
 ```Shell
 cd $POCS
 
-jupyter-console
+bin/panoptes-develop up
 ```
 From here you will be in a running shell. To get started:
 
