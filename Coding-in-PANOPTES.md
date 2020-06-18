@@ -8,7 +8,7 @@ PANOPTES units are running Ubuntu 16.04. Most development can be done on Mac or 
 
 We recommend a newer python (3.8+) separate from whatever system python is already installed. The simplest way to do this is with the [Anaconda Installer](https://www.anaconda.com/distribution/#download-section). 
 
-To ensure that Anaconda is running the latest python version:
+To ensure that Anaconda is running the latest python version, create a new `conda` environment:
 
 ```shell
 > conda create -n py3x python=3.8
