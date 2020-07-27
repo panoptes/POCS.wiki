@@ -6,7 +6,6 @@ Community Forum: https://forum.projectpanoptes.org
 
 ### Development
 
-* Want to help with some coding? [Coding in PANOPTES](https://github.com/panoptes/POCS/wiki/Coding-in-PANOPTES).
 * Exciting new feature? Fixing a bug? Learn about the [PANOPTES Feature Development Process](https://github.com/panoptes/POCS/wiki/Feature-Development-Process).
 * A bunch of new features? Time for a bigger and better version of POCS? [Creating a New Release](https://github.com/panoptes/POCS/wiki/Creating-a-New-Release).
 
